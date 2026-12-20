@@ -965,21 +965,28 @@ function compactarTab(d){
 const ehLoja = cat => /LOJA|^COMERCIAL/i.test(cat||"");
 const brl = v => "R$ " + Number(v).toLocaleString("pt-BR",{minimumFractionDigits:2, maximumFractionDigits:2});
 const brl0 = v => "R$ " + Math.round(v).toLocaleString("pt-BR");
-/* Campanha com prazo: data passada some; vazia/invalida = comportamento de hoje. */
+/* Campanha com prazo: "hoje" e a data de Sao Paulo, nao a do aparelho.
+   Valida ate o fim do dia indicado; some no dia seguinte.
+   Data passada some; vazia/invalida = comportamento de hoje. */
+function hojeSaoPaulo(){
+  const p = {};
+  for (const x of new Intl.DateTimeFormat("en-US",{timeZone:"America/Sao_Paulo",year:"numeric",month:"2-digit",day:"2-digit"}).formatToParts(new Date())) p[x.type] = +x.value;
+  return Date.UTC(p.year, p.month-1, p.day);
+}
 function campanhaInfo(e){
   if (!e.campanha) return null;
   const m = String(e.campanhaValidaAte||"").trim().match(/^(\d{1,2})\/(\d{1,2})\/(\d{4})$/);
   if (!m) return {prazo:""};
-  const d = new Date(+m[3], +m[2]-1, +m[1]);
-  if (d.getFullYear()!==+m[3] || d.getMonth()!==+m[2]-1 || d.getDate()!==+m[1]) return {prazo:""};
-  const hoje = new Date(); hoje.setHours(0,0,0,0);
-  const dias = Math.round((d - hoje)/86400000);
+  const d = Date.UTC(+m[3], +m[2]-1, +m[1]), dv = new Date(d);
+  if (dv.getUTCFullYear()!==+m[3] || dv.getUTCMonth()!==+m[2]-1 || dv.getUTCDate()!==+m[1]) return {prazo:""};
+  const dias = Math.round((d - hojeSaoPaulo())/86400000);
   if (dias < 0) return null;
   const ddmm = String(+m[1]).padStart(2,"0") + "/" + String(+m[2]).padStart(2,"0");
   const termina = dias===0 ? "Termina hoje" : dias===1 ? "Termina amanhã" : `Termina em ${dias} dias`;
   return {prazo: dias <= 7 ? `Válida até ${ddmm} · ${termina}` : `Válida até ${ddmm}`};
 }
-/* Comissao em R$: so percentual simples ("4%", "3,5%"); texto complexo ou vazio nao mostra. */
+/* Comissao estimada em R$ inteiros, sem centavos: so percentual simples
+   ("4%", "3,5%"); texto complexo ou vazio nao mostra. */
 function pctSimples(txt){
   const m = String(txt||"").trim().match(/^(\d+(?:[.,]\d+)?)\s*%$/);
   return m ? parseFloat(m[1].replace(",",".")) : null;
@@ -988,7 +995,7 @@ function comissaoReais(e, total){
   if (!e.com || !(total>0)) return null;
   const pj = pctSimples(e.com.pj), pf = pctSimples(e.com.pf);
   if (pj===null && pf===null) return null;
-  return {pjTxt:e.com.pj, pfTxt:e.com.pf, pjVal:pj===null?null:total*pj/100, pfVal:pf===null?null:total*pf/100};
+  return {pjTxt:e.com.pj, pfTxt:e.com.pf, pjVal:pj===null?null:Math.round(total*pj/100), pfVal:pf===null?null:Math.round(total*pf/100)};
 }
 function comissaoTexto(c, comPct, sep){
   const partes = [];
@@ -1082,13 +1089,13 @@ function abrirTabela(e){
   const geracao = ++geracaoTabela;
   const comDe = r => comissaoReais(e, r[3][r[3].length-1]);
   const temCom = grupos.some(g => g.rows.some(r => comDe(r)));
-  const cartao = (g,r) => { const c = comDe(r); return `<article class="tab-card"><div class="tab-card-cab"><span class="un">Unidade<b>${esc(r[0])}</b></span><span class="tot">${esc(g.pay[g.pay.length-1] || "Total")}<b>${brl0(r[3][r[3].length-1])}</b></span></div><dl><dt>Área</dt><dd>${m2f(r[1])}</dd><dt>R$/m²</dt><dd>${brl0(r[2])}</dd>${r[3].slice(0,-1).map((v,i)=>`<dt>${esc(g.pay[i]||"")}</dt><dd>${brl0(v)}</dd>`).join("")}</dl>${c ? `<div class="tab-card-com so-corretor">Comissão ${comissaoTexto(c,true)}</div>` : ""}</article>`; };
+  const cartao = (g,r) => { const c = comDe(r); return `<article class="tab-card"><div class="tab-card-cab"><span class="un">Unidade<b>${esc(r[0])}</b></span><span class="tot">${esc(g.pay[g.pay.length-1] || "Total")}<b>${brl0(r[3][r[3].length-1])}</b></span></div><dl><dt>Área</dt><dd>${m2f(r[1])}</dd><dt>R$/m²</dt><dd>${brl0(r[2])}</dd>${r[3].slice(0,-1).map((v,i)=>`<dt>${esc(g.pay[i]||"")}</dt><dd>${brl0(v)}</dd>`).join("")}</dl>${c ? `<div class="tab-card-com so-corretor">Comissão estimada ${comissaoTexto(c,true)}</div>` : ""}</article>`; };
   /* celular: primeiros 40 cartoes na hora, resto em lotes apos o primeiro desenho,
      para a tabela aparecer imediato mesmo com 647 unidades (Natury) */
   const fila = emCartao ? grupos.flatMap((g,gi) => g.rows.map(r => [gi,g,r])) : [];
   const tabela = (g,gi) => `<h4>${esc(g.tit)}</h4>` + (emCartao
     ? `<div class="tab-cards">${fila.slice(0,40).filter(([i]) => i === gi).map(([,gg,r]) => cartao(gg,r)).join("")}</div>`
-    : `<div class="rolar"><table><thead><tr><th>Unid.</th><th>Área</th><th>R$/m²</th>${g.pay.map(p=>`<th>${esc(p)}</th>`).join("")}${temCom?'<th class="so-corretor comissao">Comissão<br>PJ / PF</th>':""}</tr></thead>
+    : `<div class="rolar"><table><thead><tr><th>Unid.</th><th>Área</th><th>R$/m²</th>${g.pay.map(p=>`<th>${esc(p)}</th>`).join("")}${temCom?'<th class="so-corretor comissao">Comissão estimada<br>PJ / PF</th>':""}</tr></thead>
     <tbody>${g.rows.map(r=>{ const c = comDe(r); return `<tr><td><b>${esc(r[0])}</b></td><td>${m2f(r[1])}</td><td>${brl0(r[2])}</td>${r[3].map((v,i)=>`<td${i===r[3].length-1?' class="tot"':''}>${brl0(v)}</td>`).join("")}${temCom?`<td class="so-corretor comissao">${c?comissaoTexto(c,false,"<br>"):""}</td>`:""}</tr>`; }).join("")}</tbody></table></div>`);
   $("#tabdet").innerHTML = `<div class="topo"><div><small>Tabela de ${esc(TAB.mes||"")} · só unidades livres · disponibilidade de ${esc(TAB.status||"")}</small><h3>${esc(e.nome)}</h3></div>
     <button class="btn btn-sec btn-mini" type="button" id="fechar-tab">Fechar</button></div>
@@ -1357,7 +1364,7 @@ function abrirFicha(id){
       ${e.lojasLista ? (blocoLojas() || `<div class="bloco"><h3>Operações disponíveis</h3><ul class="tipos">${e.lojasLista.map(l=>`<li><span>${esc(l[0])}<br><small style="color:var(--tinta-suave)">${esc(l[1])}</small></span><span class="a">${esc(l[2])}</span></li>`).join("")}</ul></div>`) : ""}
       ${campanhaInfo(e) ? `<div class="bloco camp-bloco so-corretor"><h3>Campanha ativa</h3><p><b>${esc(e.campanha)}</b>${campanhaInfo(e).prazo ? ` · ${esc(campanhaInfo(e).prazo)}` : ""}. Condições na tabela vigente.</p></div>` : ""}
       <div class="bloco com so-corretor"><h3>Sua comissão</h3>
-        ${e.com ? `<p><b>Corretor PJ:</b> ${esc(e.com.pj)}</p><p><b>Corretor PF:</b> ${esc(e.com.pf)}</p>${(()=>{ const a=aPartirDe(e), c=a&&comissaoReais(e,a.v); return c ? `<p><b>A partir de:</b> ${comissaoTexto(c,false)}</p>` : ""; })()}${e.comNota ? `<p>${esc(e.comNota)}</p>` : ""}` : `<p>Sob consulta. Fale com seu gerente.</p>`}
+        ${e.com ? `<p><b>Corretor PJ:</b> ${esc(e.com.pj)}</p><p><b>Corretor PF:</b> ${esc(e.com.pf)}</p>${(()=>{ const a=aPartirDe(e), c=a&&comissaoReais(e,a.v); return c ? `<p><b>Comissão estimada a partir de:</b> ${comissaoTexto(c,false)}</p><p class="nota">Estimativa pelo percentual e pelo preço de tabela; não é garantia de recebimento.</p>` : ""; })()}${e.comNota ? `<p>${esc(e.comNota)}</p>` : ""}` : `<p>Sob consulta. Fale com seu gerente.</p>`}
         <p class="nota" style="margin-top:6px">O resumo para o cliente não leva comissão nem campanha.</p></div>
       ${blocoProduto(e)}
       ${blocoPlantas(e)}
