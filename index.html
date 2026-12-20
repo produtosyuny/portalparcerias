@@ -505,6 +505,29 @@ main{padding-bottom:104px}
   .menu-extra .sessao{margin-left:0 !important;padding:0 10px}
   body.travado .menu-mais{display:none}
 }
+
+/* ===== Bloco 2 Parte B: ficha (barra de acao, enviar ao cliente, tabela por unidade, modo cliente) ===== */
+.ficha .cont{padding-bottom:118px}
+.aviso-cliente{display:none;background:#fff7e0;border:1px solid #e5cf8a;color:#5f4700;padding:12px 14px;font-size:15px;font-weight:600}
+body.modo-cliente .ficha .aviso-cliente{display:block}
+.barra-acao{position:fixed;right:0;bottom:0;z-index:60;width:min(720px,100%);display:grid;grid-template-columns:repeat(4,1fr);gap:6px;padding:8px 10px calc(8px + env(safe-area-inset-bottom));background:rgba(247,244,240,.97);border-top:1px solid var(--linha);box-shadow:0 -8px 24px rgba(26,22,18,.14)}
+.barra-acao .btn{min-height:52px;padding:8px 4px;font-size:14px;letter-spacing:.02em;line-height:1.15;white-space:normal}
+.barra-acao .btn small{display:none}
+.tab-cards{display:none}
+@media (max-width:760px){
+  .tabdet{padding:14px 14px 40px}
+  .tabdet .rolar{display:none}
+  .tab-cards{display:flex;flex-direction:column;gap:10px}
+  .tab-card{background:var(--papel);border:1px solid var(--linha);padding:14px}
+  .tab-card-cab{display:flex;justify-content:space-between;align-items:baseline;gap:12px;border-bottom:1px solid var(--linha);padding-bottom:10px;margin-bottom:10px}
+  .tab-card-cab .un{font-size:15px;color:var(--tinta-suave)}
+  .tab-card-cab .un b{display:block;font-size:20px;color:var(--tinta)}
+  .tab-card-cab .tot{text-align:right;font-size:14px;color:var(--tinta-suave)}
+  .tab-card-cab .tot b{display:block;font-size:20px;color:var(--tinta);white-space:nowrap}
+  .tab-card dl{display:grid;grid-template-columns:1fr auto;gap:7px 14px;margin:0;font-size:15px;font-variant-numeric:tabular-nums}
+  .tab-card dt{color:var(--tinta-suave)}
+  .tab-card dd{margin:0;text-align:right;font-weight:600;white-space:nowrap}
+}
 </style>
 </head>
 <body>
@@ -1019,7 +1042,8 @@ function abrirTabela(e){
       t.g.forEach(([cat, rows]) => { if (todas || ehLoja(cat)) grupos.push({tit:rot, pay:t.pay, rows}); }); }
   } else { const t = tabDe(e); if (!t) return; t.g.forEach(([cat, rows]) => grupos.push({tit:cat || e.nome, pay:t.pay, rows})); }
   const tabela = g => `<h4>${esc(g.tit)}</h4><div class="rolar"><table><thead><tr><th>Unid.</th><th>Área</th><th>R$/m²</th>${g.pay.map(p=>`<th>${esc(p)}</th>`).join("")}</tr></thead>
-    <tbody>${g.rows.map(r=>`<tr><td><b>${esc(r[0])}</b></td><td>${m2f(r[1])}</td><td>${brl0(r[2])}</td>${r[3].map((v,i)=>`<td${i===r[3].length-1?' class="tot"':''}>${brl0(v)}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`;
+    <tbody>${g.rows.map(r=>`<tr><td><b>${esc(r[0])}</b></td><td>${m2f(r[1])}</td><td>${brl0(r[2])}</td>${r[3].map((v,i)=>`<td${i===r[3].length-1?' class="tot"':''}>${brl0(v)}</td>`).join("")}</tr>`).join("")}</tbody></table></div>
+    <div class="tab-cards">${g.rows.map(r=>`<article class="tab-card"><div class="tab-card-cab"><span class="un">Unidade<b>${esc(r[0])}</b></span><span class="tot">${esc(g.pay[g.pay.length-1] || "Total")}<b>${brl0(r[3][r[3].length-1])}</b></span></div><dl><dt>Área</dt><dd>${m2f(r[1])}</dd><dt>R$/m²</dt><dd>${brl0(r[2])}</dd>${r[3].slice(0,-1).map((v,i)=>`<dt>${esc(g.pay[i]||"")}</dt><dd>${brl0(v)}</dd>`).join("")}</dl></article>`).join("")}</div>`;
   $("#tabdet").innerHTML = `<div class="topo"><div><small>Tabela de ${esc(TAB.mes||"")} · só unidades livres · disponibilidade de ${esc(TAB.status||"")}</small><h3>${esc(e.nome)}</h3></div>
     <button class="btn btn-sec btn-mini" type="button" id="fechar-tab">Fechar</button></div>
     ${grupos.map(tabela).join("")}
@@ -1088,7 +1112,7 @@ function botaoContato(msg, cls, rotulo){
   const g = gerenteAtual, url = waLink(g, msg);
   const label = rotulo || (g ? "Falar com " + g.nome.split(" ")[0] : "Falar com gerente");
   return url ? `<a class="${cls}" href="${url}" target="_blank" rel="noopener">${esc(label)}</a>`
-             : `<button class="${cls}" type="button" data-sheet>${esc(g ? label + " (WhatsApp a definir)" : "Escolher meu gerente")}</button>`;
+             : `<button class="${cls}" type="button" data-sheet>${esc(rotulo || (g ? label + " (WhatsApp a definir)" : "Escolher meu gerente"))}</button>`;
 }
 /* Material com link abre o arquivo; sem link vira pedido pelo WhatsApp ao gerente. */
 function botaoMaterial(e, r, u, i){
@@ -1214,10 +1238,29 @@ function textoCliente(e){
   const [rot] = ESTAGIO[e.estagio];
   const L = [`*${e.nome}* · ${e.bairro}`, e.end, `${rot}${e.entrega ? " · entrega " + e.entrega : ""}`, ...(e.gancho ? ["", e.gancho] : [])];
   if (e.tipos.length){ L.push("", "Plantas:"); e.tipos.forEach(t => L.push(`• ${t.d}${t.a ? ": "+t.a : ""}`)); }
+  const preco = aPartirDe(e);
+  if (preco) L.push("", `A partir de ${brl0(preco.v)} · tabela ${TAB.mes || ""}`.trim());
+  const book = e.mats.find(([r,u]) => /book/i.test(r) && u);
+  if (book) L.push("", `Book: ${book[1]}`);
   if (e.lojasLista){ L.push("", "Lojas disponíveis:"); e.lojasLista.forEach(l => L.push(`• ${l[0]}: ${l[2]}`)); }
   if (e.destaques?.length){ L.push("", "Destaques:"); e.destaques.forEach(d => L.push(`• ${d}`)); }
   L.push("", "Quer agendar uma visita? Me chama aqui.");
   return L.join("\n");
+}
+
+function acaoBook(e){
+  const i = e.mats.findIndex(([r]) => /book/i.test(r));
+  if (i >= 0){ const [r,u] = e.mats[i]; return u ? `<a class="btn btn-sec" href="${esc(u)}" target="_blank" rel="noopener">Book</a>` : botaoMaterial(e, "Book", "", i).replace(/>Book<small>[^<]*<\/small>/, ">Book<"); }
+  return botaoMaterial(e, "Book", "", 0).replace(/>Book<small>[^<]*<\/small>/, ">Book<");
+}
+function barraAcao(e){
+  const temTabela = !!aPartirDe(e);
+  return `<nav class="barra-acao" aria-label="Ações da ficha">
+    ${temTabela ? `<button class="btn btn-sec" type="button" id="acao-tabela">Tabela</button>` : `<button class="btn btn-sec" type="button" aria-disabled="true" title="Tabela ainda não disponível">Tabela</button>`}
+    ${acaoBook(e)}
+    <button class="btn btn-pri" type="button" id="acao-enviar">Enviar ao cliente</button>
+    ${botaoContato(`Quero falar sobre o ${e.nome}.`, "btn btn-sec", "Gerente")}
+  </nav>`;
 }
 let ultimoFoco = null;
 function abrirFicha(id){
@@ -1234,6 +1277,7 @@ function abrirFicha(id){
         <div class="end">${esc(e.end)} · ${esc(e.bairro)}</div>
         ${tabDe(e)?.fx?.destaque ? `<div class="linha-prod">${esc(tabDe(e).fx.destaque.replace(/\s*\|\s*/g, " · "))}</div>` : ""}
       </div>
+      <div class="aviso-cliente" role="status">Modo cliente ligado: comissão, campanha e dados internos estão ocultos nesta ficha.</div>
       <div class="fatos">
         <div class="fato"><div class="r">Estágio</div><div class="v">${rot}</div></div>
         <div class="fato"><div class="r">Entrega</div><div class="v">${e.estagio==="pronto" ? "Pronto para morar" : esc(e.entrega || "a confirmar")}</div></div>
@@ -1262,7 +1306,8 @@ function abrirFicha(id){
       </div>
       <div class="copiado" id="copiado" aria-live="polite"></div>
       <textarea class="texto-cliente" id="texto-cliente" readonly aria-label="Resumo para o cliente">${esc(textoCliente(e))}</textarea>
-    </div>`;
+    </div>
+    ${barraAcao(e)}`;
   ultimoFoco = ultimoFoco || document.activeElement;
   $("#ficha").classList.add("aberta"); $("#fundo").classList.add("aberta");
   $("#ficha").scrollTop = 0; document.body.style.overflow = "hidden";
@@ -1270,11 +1315,14 @@ function abrirFicha(id){
   $("#fechar-ficha").focus();
   ligarSheet($("#ficha"));
   $("#ver-tabela")?.addEventListener("click", () => abrirTabela(e));
-  $("#copiar").addEventListener("click", async () => {
+  $("#acao-tabela")?.addEventListener("click", () => abrirTabela(e));
+  const enviarCliente = async () => {
     const ta = $("#texto-cliente");
-    try { await navigator.clipboard.writeText(textoCliente(e)); ta.style.display="none"; $("#copiado").textContent = "Copiado. Agora é só colar no WhatsApp do cliente."; }
-    catch { ta.style.display="block"; ta.focus(); ta.select(); $("#copiado").textContent = "Não deu para copiar automaticamente. O texto está selecionado abaixo: copie e cole no WhatsApp."; }
-  });
+    try { await navigator.clipboard.writeText(textoCliente(e)); ta.style.display="none"; $("#copiado").textContent = "Copiado. Agora é só colar no WhatsApp do cliente."; const b=$("#acao-enviar"); b.textContent="Copiado"; setTimeout(()=>{ if(b.isConnected) b.textContent="Enviar ao cliente"; },2500); }
+    catch { ta.style.display="block"; ta.scrollIntoView({block:"center"}); ta.focus(); ta.select(); $("#copiado").textContent = "Não deu para copiar automaticamente. O texto está selecionado abaixo: copie e cole no WhatsApp."; }
+  };
+  $("#copiar").addEventListener("click", enviarCliente);
+  $("#acao-enviar").addEventListener("click", enviarCliente);
 }
 function fecharFicha(limparHash){
   $("#ficha").classList.remove("aberta");
