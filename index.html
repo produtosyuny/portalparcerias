@@ -558,7 +558,7 @@ footer#rodape{font-size:13px;color:var(--tinta-suave)}
     <h2 id="com-tit">Comissões</h2>
     <div class="tabela-com">
       <table>
-        <thead><tr><th>Empreendimento</th><th>CRECI PJ</th><th>CRECI PF</th></tr></thead>
+        <thead><tr><th>Empreendimento</th><th>Corretor PJ</th><th>Corretor PF</th></tr></thead>
         <tbody id="tab-com"></tbody>
       </table>
     </div>
@@ -699,7 +699,7 @@ function aplicarGerentes(linhas, definitivo){
   GERENTES.splice(0, GERENTES.length, ...lista);
   const salvo = store.get("yuny-gerente"), id = gerenteAtual?.id || salvo;
   gerenteAtual = GERENTES.find(g => g.id === id) || null;
-  if (!gerenteAtual && salvo && definitivo){ try{ localStorage.removeItem("yuny-gerente"); localStorage.removeItem("yuny-gerente-fixo"); }catch{} }
+  if (!gerenteAtual && salvo && definitivo){ window.__gerenteInativo = true; try{ localStorage.removeItem("yuny-gerente"); localStorage.removeItem("yuny-gerente-fixo"); }catch{} }
   return true;
 }
 /* Aba Materiais: id | Material | Link. Link vazio = o botão vira pedido pelo WhatsApp ao gerente. */
@@ -1025,7 +1025,7 @@ function renderGerentes(){
         ${g.tel ? `<a class="btn btn-pri btn-mini" href="${waLink(g,"")}" target="_blank" rel="noopener">WhatsApp</a>` : `<span class="btn btn-mini" aria-disabled="true">WhatsApp a definir</span>`}
         ${gerenteFixo() ? "" : `<button class="btn btn-sec btn-mini" type="button" data-trocar>Trocar gerente</button>`}
       </span>`
-    : `<span class="quem"><b>Atendimento geral Yuny Parcerias</b><small>Você ainda não tem gerente. Escolha um quando quiser: todos os contatos passam a ir direto para ele.</small></span>
+    : `<span class="quem"><b>Atendimento geral Yuny Parcerias</b><small>${window.__gerenteInativo ? "Seu gerente não está mais disponível. Escolha outro ou fale com o atendimento geral." : "Você ainda não tem gerente. Escolha um quando quiser: todos os contatos passam a ir direto para ele."}</small></span>
       <span class="acoes-ger"><button class="btn btn-pri btn-mini" type="button" data-trocar>Escolher gerente</button></span>`}
   </div>`;
   $("#barra-ger [data-trocar]")?.addEventListener("click", abrirSheet);
@@ -1096,7 +1096,8 @@ function resumo(e){
 }
 function render(){
   const lista = EMPS.filter(passa);
-  $("#contagem").textContent = `${lista.length} de ${EMPS.length}`;
+  const semLojas = lista.filter(e=>e.id!=="lojas").length, totalSemLojas = EMPS.filter(e=>e.id!=="lojas").length;
+  $("#contagem").textContent = `${semLojas} de ${totalSemLojas} empreendimentos` + (lista.some(e=>e.id==="lojas") ? " + Lojas" : "");
   $("#grade").innerHTML = lista.length ? lista.map(e => {
     const [rot, cls] = ESTAGIO[e.estagio];
     return `<a class="card" href="#e-${e.id}">
@@ -1146,7 +1147,7 @@ function abrirFicha(id){
       ${e.lojasLista ? (blocoLojas() || `<div class="bloco"><h3>Operações disponíveis</h3><ul class="tipos">${e.lojasLista.map(l=>`<li><span>${esc(l[0])}<br><small style="color:var(--tinta-suave)">${esc(l[1])}</small></span><span class="a">${esc(l[2])}</span></li>`).join("")}</ul></div>`) : ""}
       ${e.campanha ? `<div class="bloco camp-bloco so-corretor"><h3>Campanha ativa</h3><p><b>${esc(e.campanha)}</b>. Condições na tabela vigente.</p></div>` : ""}
       <div class="bloco com so-corretor"><h3>Sua comissão</h3>
-        ${e.com ? `<p><b>CRECI PJ:</b> ${esc(e.com.pj)}</p><p><b>CRECI PF:</b> ${esc(e.com.pf)}</p>${e.comNota ? `<p>${esc(e.comNota)}</p>` : ""}` : `<p>Sob consulta. Fale com seu gerente.</p>`}
+        ${e.com ? `<p><b>Corretor PJ:</b> ${esc(e.com.pj)}</p><p><b>Corretor PF:</b> ${esc(e.com.pf)}</p>${e.comNota ? `<p>${esc(e.comNota)}</p>` : ""}` : `<p>Sob consulta. Fale com seu gerente.</p>`}
         <p class="nota" style="margin-top:6px">O resumo para o cliente não leva comissão nem campanha.</p></div>
       ${blocoProduto(e)}
       ${blocoPlantas(e)}
@@ -1240,6 +1241,18 @@ async function api(acao, dados){
   return r.json();
 }
 const soDig = v => (v||"").replace(/\D/g,"");
+/* Origem do cadastro (?origem=instagram ou ?utm_source=...): sanitizada,
+   guardada na sessão e enviada no cadastro para a coluna P (Origem). */
+function origemCadastro(){
+  try {
+    const q = new URLSearchParams(location.search);
+    const bruto = q.get("origem") || q.get("utm_source") || sessionStorage.getItem("yuny-origem") || "";
+    const limpo = String(bruto).toLowerCase().replace(/[^a-z0-9 _\-]/g,"").trim().slice(0,60);
+    if (limpo) sessionStorage.setItem("yuny-origem", limpo);
+    return limpo;
+  } catch { return ""; }
+}
+origemCadastro();
 function cpfValido(c){
   c = soDig(c); if (c.length!==11 || /^(\d)\1{10}$/.test(c)) return false;
   for (let t=9;t<11;t++){ let s=0; for(let i=0;i<t;i++) s+= +c[i]*(t+1-i); const d=((s*10)%11)%10; if (d!==+c[t]) return false; }
@@ -1306,7 +1319,20 @@ function montarAcesso(){
   $("#aba-entrar").onclick = () => abaAcesso("entrar");
   $("#aba-cad").onclick = () => abaAcesso("cad");
   $("#ir-cad").onclick = () => abaAcesso("cad");
-  $("#esqueci").onclick = () => retorno("#r-entrar","Fale com seu gerente de Parcerias pelo WhatsApp. Ele libera seu CPF e você faz o cadastro de novo, com uma senha nova.","ok");
+  $("#esqueci").onclick = () => {
+    const cpf = $("#l-cpf").value;
+    if (!cpfValido(cpf)){ retorno("#r-entrar","Digite seu CPF no campo acima e toque de novo.","erro"); $("#l-cpf").focus(); return; }
+    const msgPara = nome => `Olá, ${nome.split(" ")[0]}. Esqueci minha senha do Portal Yuny Parcerias. Meu CPF é ${mascCPF(cpf)}. Pode liberar para eu cadastrar uma senha nova?`;
+    const linkPara = g => `https://wa.me/${g.tel}?text=${encodeURIComponent(msgPara(g.nome))}`;
+    const box = $("#r-entrar"); box.className = "retorno on ok";
+    if (gerenteAtual){
+      box.innerHTML = `Seu gerente libera seu CPF e você faz o cadastro de novo, com uma senha nova.<br><a class="btn btn-pri" style="margin-top:10px" target="_blank" rel="noopener" href="${linkPara(gerenteAtual)}">Pedir ao ${esc(gerenteAtual.nome.split(" ")[0])} pelo WhatsApp</a>`;
+    } else {
+      box.innerHTML = `Seu gerente libera seu CPF e você faz o cadastro de novo, com uma senha nova. Quem é seu gerente?<br>` +
+        GERENTES.map(g=>`<a class="btn btn-sec" style="margin:6px 6px 0 0" target="_blank" rel="noopener" href="${linkPara(g)}">${esc(g.nome)}</a>`).join("") +
+        `<a class="btn btn-sec" style="margin:6px 6px 0 0" target="_blank" rel="noopener" href="${linkPara(DIRETOR)}">Não sei / não tenho gerente</a>`;
+    }
+  };
   $("#ver-termos").onclick = () => $("#termos").classList.add("on");
   $("#fechar-termos").onclick = () => $("#termos").classList.remove("on");
   [["#l-cpf",mascCPF],["#c-cpf",mascCPF],["#c-whats",mascTel],["#c-cnpj",mascCNPJ]].forEach(([sel,f]) => $(sel).addEventListener("input", ev => { ev.target.value = f(ev.target.value); }));
@@ -1357,7 +1383,7 @@ function montarAcesso(){
       cpf: soDig(v("cpf")), nome: v("nome"), creci: v("creci"), whats: soDig(v("whats")), email: v("email"),
       atua, imob: atua==="imob" ? v("imob") : "", cnpj: atua==="imob" ? soDig(v("cnpj")) : "",
       gerente: ger, gerenteNome: (GERENTES.find(g=>g.id===ger)||{}).nome || "Não tenho gerente",
-      aceite: new Date().toISOString(), senha: await hash(v("senha"))
+      aceite: new Date().toISOString(), origem: origemCadastro(), senha: await hash(v("senha"))
     };
     if (API_ATIVA()){
       const bt = ev.submitter; if (bt) bt.disabled = true;
@@ -1393,6 +1419,7 @@ sincronizarPlanilha();
   try { u = sess && (sess.startsWith("{") ? JSON.parse(sess) : usuarios()[sess]); } catch {}
   if (u && u.cpf){
     usuario = {cpf:u.cpf, nome:u.nome, gerente:u.gerente||"sem"}; renderSessao();
+    if (!gerenteAtual && u.gerente && u.gerente!=="sem") definirGerente(u.gerente);
     if (API_ATIVA()) api("acesso", {cpf:u.cpf}).catch(()=>{});
   } else { document.body.classList.add("travado"); renderSessao(); } }
 
