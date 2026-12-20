@@ -1241,18 +1241,6 @@ async function api(acao, dados){
   return r.json();
 }
 const soDig = v => (v||"").replace(/\D/g,"");
-/* Origem do cadastro (?origem=instagram ou ?utm_source=...): sanitizada,
-   guardada na sessão e enviada no cadastro para a coluna P (Origem). */
-function origemCadastro(){
-  try {
-    const q = new URLSearchParams(location.search);
-    const bruto = q.get("origem") || q.get("utm_source") || sessionStorage.getItem("yuny-origem") || "";
-    const limpo = String(bruto).toLowerCase().replace(/[^a-z0-9 _\-]/g,"").trim().slice(0,60);
-    if (limpo) sessionStorage.setItem("yuny-origem", limpo);
-    return limpo;
-  } catch { return ""; }
-}
-origemCadastro();
 function cpfValido(c){
   c = soDig(c); if (c.length!==11 || /^(\d)\1{10}$/.test(c)) return false;
   for (let t=9;t<11;t++){ let s=0; for(let i=0;i<t;i++) s+= +c[i]*(t+1-i); const d=((s*10)%11)%10; if (d!==+c[t]) return false; }
@@ -1383,7 +1371,7 @@ function montarAcesso(){
       cpf: soDig(v("cpf")), nome: v("nome"), creci: v("creci"), whats: soDig(v("whats")), email: v("email"),
       atua, imob: atua==="imob" ? v("imob") : "", cnpj: atua==="imob" ? soDig(v("cnpj")) : "",
       gerente: ger, gerenteNome: (GERENTES.find(g=>g.id===ger)||{}).nome || "Não tenho gerente",
-      aceite: new Date().toISOString(), origem: origemCadastro(), senha: await hash(v("senha"))
+      aceite: new Date().toISOString(), senha: await hash(v("senha"))
     };
     if (API_ATIVA()){
       const bt = ev.submitter; if (bt) bt.disabled = true;
