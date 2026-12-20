@@ -194,6 +194,7 @@ tr:last-child td{border-bottom:0}
 .tabdet table{border-collapse:collapse;width:100%;font-size:14px;font-variant-numeric:tabular-nums;white-space:nowrap}
 .tabdet th,.tabdet td{padding:8px 10px;border-bottom:1px solid var(--linha);text-align:right}.tabdet th:first-child,.tabdet td:first-child{text-align:left}
 .tabdet td.tot{font-weight:700}
+.tabdet th{white-space:normal;line-height:1.3}.tabdet td.comissao{white-space:normal;line-height:1.4}
 .valores .apd{font-size:22px}.valores .apd b{font-family:var(--f-display);font-weight:500}
 .valores .btn+.btn{margin-top:8px}
 small.aluga{display:block;color:#3d5a4a;font-weight:600;font-size:13px}
@@ -975,7 +976,8 @@ function campanhaInfo(e){
   const dias = Math.round((d - hoje)/86400000);
   if (dias < 0) return null;
   const ddmm = String(+m[1]).padStart(2,"0") + "/" + String(+m[2]).padStart(2,"0");
-  return {prazo: dias <= 7 ? `Válida até ${ddmm} · Termina em ${dias} ${dias===1?"dia":"dias"}${dias===0?" (hoje)":""}` : `Válida até ${ddmm}`};
+  const termina = dias===0 ? "Termina hoje" : dias===1 ? "Termina amanhã" : `Termina em ${dias} dias`;
+  return {prazo: dias <= 7 ? `Válida até ${ddmm} · ${termina}` : `Válida até ${ddmm}`};
 }
 /* Comissao em R$: so percentual simples ("4%", "3,5%"); texto complexo ou vazio nao mostra. */
 function pctSimples(txt){
@@ -988,11 +990,11 @@ function comissaoReais(e, total){
   if (pj===null && pf===null) return null;
   return {pjTxt:e.com.pj, pfTxt:e.com.pf, pjVal:pj===null?null:total*pj/100, pfVal:pf===null?null:total*pf/100};
 }
-function comissaoTexto(c, comPct){
+function comissaoTexto(c, comPct, sep){
   const partes = [];
   if (c.pjVal!==null) partes.push(`PJ${comPct?" "+esc(c.pjTxt)+":" : ""} ${brl0(c.pjVal)}`);
   if (c.pfVal!==null) partes.push(`PF${comPct?" "+esc(c.pfTxt)+":" : ""} ${brl0(c.pfVal)}`);
-  return partes.join(" · ");
+  return partes.join(sep || " · ");
 }
 const m2f = v => Number(v).toLocaleString("pt-BR",{maximumFractionDigits:2}) + " m²";
 const tabDe = e => TAB.p[MAPA_TAB[e.id]] || null;
@@ -1086,8 +1088,8 @@ function abrirTabela(e){
   const fila = emCartao ? grupos.flatMap((g,gi) => g.rows.map(r => [gi,g,r])) : [];
   const tabela = (g,gi) => `<h4>${esc(g.tit)}</h4>` + (emCartao
     ? `<div class="tab-cards">${fila.slice(0,40).filter(([i]) => i === gi).map(([,gg,r]) => cartao(gg,r)).join("")}</div>`
-    : `<div class="rolar"><table><thead><tr><th>Unid.</th><th>Área</th><th>R$/m²</th>${g.pay.map(p=>`<th>${esc(p)}</th>`).join("")}${temCom?'<th class="so-corretor">Comissão PJ / PF</th>':""}</tr></thead>
-    <tbody>${g.rows.map(r=>{ const c = comDe(r); return `<tr><td><b>${esc(r[0])}</b></td><td>${m2f(r[1])}</td><td>${brl0(r[2])}</td>${r[3].map((v,i)=>`<td${i===r[3].length-1?' class="tot"':''}>${brl0(v)}</td>`).join("")}${temCom?`<td class="so-corretor">${c?comissaoTexto(c,false):""}</td>`:""}</tr>`; }).join("")}</tbody></table></div>`);
+    : `<div class="rolar"><table><thead><tr><th>Unid.</th><th>Área</th><th>R$/m²</th>${g.pay.map(p=>`<th>${esc(p)}</th>`).join("")}${temCom?'<th class="so-corretor comissao">Comissão<br>PJ / PF</th>':""}</tr></thead>
+    <tbody>${g.rows.map(r=>{ const c = comDe(r); return `<tr><td><b>${esc(r[0])}</b></td><td>${m2f(r[1])}</td><td>${brl0(r[2])}</td>${r[3].map((v,i)=>`<td${i===r[3].length-1?' class="tot"':''}>${brl0(v)}</td>`).join("")}${temCom?`<td class="so-corretor comissao">${c?comissaoTexto(c,false,"<br>"):""}</td>`:""}</tr>`; }).join("")}</tbody></table></div>`);
   $("#tabdet").innerHTML = `<div class="topo"><div><small>Tabela de ${esc(TAB.mes||"")} · só unidades livres · disponibilidade de ${esc(TAB.status||"")}</small><h3>${esc(e.nome)}</h3></div>
     <button class="btn btn-sec btn-mini" type="button" id="fechar-tab">Fechar</button></div>
     ${grupos.map(tabela).join("")}
