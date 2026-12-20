@@ -424,6 +424,53 @@ p.rotulo::after{content:"";display:block;width:56px;height:1px;background:var(--
 ul.dif{margin:4px 0 8px;padding-left:20px;font-size:15px;columns:2;column-gap:24px}
 @media (max-width:600px){.fluxo ul,ul.dif{columns:1}.numeros b{font-size:28px}}
 footer#rodape{font-size:13px;color:var(--tinta-suave)}
+
+/* ===== Bloco 2 Parte A: home (busca, filtros, menu, botoes, flutuante, gerente, Revendas rodape) =====
+   Decisoes p/ revisao: jornada primeiro (achar projeto), identidade Yuny clara/premium mantida,
+   uma chamada de gerente (flutuante), Revendas como faixa de rodape. Parte B (ficha) intocada. */
+.topo{position:sticky;top:0;z-index:30}
+.topo nav a,.toggle{min-height:44px;display:inline-flex;align-items:center}
+main{padding-bottom:104px}
+.painel{margin-top:20px}
+.busca-linha{position:sticky;top:64px;z-index:25;display:flex;gap:8px;background:var(--pedra);padding:10px 0}
+.busca-wrap{position:relative;flex:1}
+.busca{padding:14px 44px 14px 16px;min-height:52px}
+.busca-limpar{position:absolute;right:6px;top:50%;transform:translateY(-50%);width:40px;height:40px;border:0;background:transparent;color:var(--bronze);font-size:22px;cursor:pointer;display:none}
+.busca-wrap.tem-texto .busca-limpar{display:block}
+.btn-filtros{display:none;min-height:52px;padding:0 16px;border:1px solid var(--tinta);background:transparent;color:var(--tinta);font-size:11px;letter-spacing:.14em;text-transform:uppercase;font-weight:600;cursor:pointer;white-space:nowrap}
+.btn-filtros .n{background:var(--bronze);color:#f7f4f0;border-radius:999px;padding:1px 7px;margin-left:6px;letter-spacing:0}
+.filtros .grupo{flex-wrap:nowrap;overflow-x:auto;padding-bottom:4px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.filtros .grupo::-webkit-scrollbar{display:none}
+.filtros .grupo .rot{min-width:76px;flex:none}
+.chip{flex:none;min-height:44px}
+.limpar{min-height:44px}
+.destaque{margin-top:40px}
+.revendas{margin-top:56px;padding:20px 22px}
+.revendas h2{font-size:26px}
+.flutuante{right:16px;bottom:calc(16px + env(safe-area-inset-bottom));min-height:52px;padding:14px 20px}
+.barra-ger .in{padding-top:8px;padding-bottom:8px}
+@media (max-width:760px){
+  .topo-in{padding:10px 16px;gap:8px}
+  .topo nav{margin-left:0;width:100%;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+  .topo nav::-webkit-scrollbar{display:none}
+  .topo nav a,.toggle{flex:none;padding:8px 10px}
+  main{padding:0 16px 104px}
+  .painel-cab h2{font-size:30px}
+  .numeros{gap:14px;margin-bottom:12px}
+  .numeros div{padding-right:14px}
+  .numeros b{font-size:24px}
+  .busca-linha{top:104px}
+  .btn-filtros{display:inline-flex;align-items:center}
+  .filtros{display:none}
+  .filtros.abertos{display:flex}
+  .grade{grid-template-columns:1fr;gap:22px}
+  .foto{aspect-ratio:16/10}
+  .destaque .txt{padding:20px}
+  .destaque h2{font-size:32px}
+  .revendas{flex-direction:column;align-items:stretch}
+  .revendas .btn{width:100%}
+  .flutuante{left:16px;right:16px;text-align:center}
+}
 </style>
 </head>
 <body>
@@ -520,6 +567,24 @@ footer#rodape{font-size:13px;color:var(--tinta-suave)}
 </div>
 
 <main id="inicio">
+  <section class="painel" id="empreendimentos" aria-labelledby="emp-tit">
+    <div class="painel-cab">
+      <h2 id="emp-tit">Nossos <b>projetos</b></h2>
+      <span class="contagem" id="contagem" aria-live="polite"></span>
+    </div>
+    <div class="numeros" id="numeros"></div>
+    <div class="busca-linha">
+      <div class="busca-wrap" id="busca-wrap">
+        <label for="busca" class="sr">Buscar empreendimento, bairro ou rua</label>
+        <input class="busca" id="busca" type="search" placeholder="Buscar por nome, bairro ou rua" autocomplete="off">
+        <button type="button" class="busca-limpar" id="busca-limpar" aria-label="Limpar busca">&times;</button>
+      </div>
+      <button type="button" class="btn-filtros" id="btn-filtros" aria-expanded="false" aria-controls="filtros">Filtros<span class="n" id="filtros-n" hidden>0</span></button>
+    </div>
+    <div class="filtros" id="filtros"></div>
+    <div class="grade" id="grade"></div>
+  </section>
+
   <section class="destaque" aria-labelledby="dest-tit">
     <div class="arte"><div class="num">326<br>a 609 m²<small>1 apartamento por andar · Itaim Bibi</small></div></div>
     <div class="txt">
@@ -533,26 +598,6 @@ footer#rodape{font-size:13px;color:var(--tinta-suave)}
     </div>
   </section>
 
-  <section class="painel" id="empreendimentos" aria-labelledby="emp-tit">
-    <div class="painel-cab">
-      <h2 id="emp-tit">Nossos <b>projetos</b></h2>
-      <span class="contagem" id="contagem" aria-live="polite"></span>
-    </div>
-    <div class="numeros" id="numeros"></div>
-    <label for="busca" class="sr">Buscar empreendimento, bairro ou rua</label>
-    <input class="busca" id="busca" type="search" placeholder="Buscar por nome, bairro ou rua">
-    <div class="filtros" id="filtros"></div>
-    <div class="grade" id="grade"></div>
-  </section>
-
-  <section class="revendas" aria-labelledby="rev-tit">
-    <div>
-      <span class="selo s-obra" style="background:#fff3d6">Em reestruturação</span>
-      <h2 id="rev-tit">Yuny Revendas</h2>
-      <p>Unidades de revenda nos empreendimentos Yuny. O canal está sendo reorganizado: por enquanto, consulte a lista atual ou fale com seu gerente.</p>
-    </div>
-    <a class="btn btn-claro" href="https://bit.ly/revendasyuny" target="_blank" rel="noopener">Ver revendas</a>
-  </section>
 
   <section class="secao so-corretor" id="comissoes" aria-labelledby="com-tit">
     <h2 id="com-tit">Comissões</h2>
@@ -569,6 +614,16 @@ footer#rodape{font-size:13px;color:var(--tinta-suave)}
     <h2 id="ger-tit">Gerentes de Parcerias Yuny</h2>
     <div class="gerentes" id="lista-gerentes"></div>
     <p class="nota" id="ger-nota">Todos os gerentes atendem todos os empreendimentos. Escolha o seu: depois de escolhido, todos os botões de contato passam a falar com ele.</p>
+  </section>
+
+
+  <section class="revendas" aria-labelledby="rev-tit">
+    <div>
+      <span class="selo s-obra" style="background:#fff3d6">Em reestruturação</span>
+      <h2 id="rev-tit">Yuny Revendas</h2>
+      <p>Unidades de revenda nos empreendimentos Yuny. O canal está sendo reorganizado: por enquanto, consulte a lista atual ou fale com seu gerente.</p>
+    </div>
+    <a class="btn btn-claro" href="https://bit.ly/revendasyuny" target="_blank" rel="noopener">Ver revendas</a>
   </section>
 
 
@@ -1021,10 +1076,7 @@ function renderGerentes(){
   $("#barra-ger").innerHTML = `<div class="in">
     ${g ? `${avatar(g)}
       <span class="quem"><small>Seu gerente Yuny</small><b>${esc(g.nome)}</b></span>
-      <span class="acoes-ger">
-        ${g.tel ? `<a class="btn btn-pri btn-mini" href="${waLink(g,"")}" target="_blank" rel="noopener">WhatsApp</a>` : `<span class="btn btn-mini" aria-disabled="true">WhatsApp a definir</span>`}
-        ${gerenteFixo() ? "" : `<button class="btn btn-sec btn-mini" type="button" data-trocar>Trocar gerente</button>`}
-      </span>`
+      <span class="acoes-ger">${gerenteFixo() ? "" : `<button class="btn btn-sec btn-mini" type="button" data-trocar>Trocar gerente</button>`}</span>`
     : `<span class="quem"><b>Atendimento geral Yuny Parcerias</b><small>${window.__gerenteInativo ? "Seu gerente não está mais disponível. Escolha outro ou fale com o atendimento geral." : "Você ainda não tem gerente. Escolha um quando quiser: todos os contatos passam a ir direto para ele."}</small></span>
       <span class="acoes-ger"><button class="btn btn-pri btn-mini" type="button" data-trocar>Escolher gerente</button></span>`}
   </div>`;
@@ -1058,14 +1110,21 @@ function montarFiltros(){
     const set = estado[b.dataset.f], v = b.dataset.v;
     set.has(v) ? set.delete(v) : set.add(v);
     b.setAttribute("aria-pressed", set.has(v));
+    atualizarContagemFiltros();
     render();
   }));
   $("#limpar").addEventListener("click", limparFiltros);
 }
+function atualizarContagemFiltros(){
+  const n = ["bairro","estagio","tipo","perfil"].reduce((a,k)=>a+estado[k].size,0);
+  const el = $("#filtros-n"); if (el){ el.textContent = n; el.hidden = !n; }
+  const lim = $("#limpar"); if (lim) lim.hidden = !n && !estado.busca;
+}
 function limparFiltros(){
   ["bairro","estagio","tipo","perfil"].forEach(k => estado[k].clear());
-  estado.busca = ""; $("#busca").value = "";
+  estado.busca = ""; $("#busca").value = ""; $("#busca-wrap")?.classList.remove("tem-texto");
   document.querySelectorAll(".chip").forEach(b => b.setAttribute("aria-pressed","false"));
+  atualizarContagemFiltros();
   render();
 }
 function passa(e){
@@ -1394,7 +1453,10 @@ function montarAcesso(){
 montarFiltros(); render(); renderGerentes(); renderGestao();
 aplicarModo(store.get("yuny-modo-cliente") === "1");
 $("#modo").addEventListener("click", () => aplicarModo(!document.body.classList.contains("modo-cliente")));
-$("#busca").addEventListener("input", ev => { estado.busca = ev.target.value.trim(); render(); });
+$("#busca").addEventListener("input", ev => { estado.busca = ev.target.value.trim(); $("#busca-wrap")?.classList.toggle("tem-texto", !!ev.target.value); atualizarContagemFiltros(); render(); });
+$("#busca-limpar")?.addEventListener("click", () => { $("#busca").value=""; estado.busca=""; $("#busca-wrap")?.classList.remove("tem-texto"); atualizarContagemFiltros(); render(); $("#busca").focus(); });
+$("#btn-filtros")?.addEventListener("click", ev => { const f=$("#filtros"), aberto=f.classList.toggle("abertos"); ev.currentTarget.setAttribute("aria-expanded", aberto); });
+atualizarContagemFiltros();
 $("#fechar-sheet").addEventListener("click", fecharSheet);
 $("#fundo").addEventListener("click", () => { if ($("#sheet").classList.contains("aberta")) fecharSheet(); else fecharFicha(true); });
 document.addEventListener("keydown", ev => { if (ev.key === "Escape"){ if ($("#sheet").classList.contains("aberta")) fecharSheet(); else if ($("#ficha").classList.contains("aberta")) fecharFicha(true); } });
