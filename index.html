@@ -1248,15 +1248,22 @@ function textoCliente(e){
   return L.join("\n");
 }
 
+/* Sem link na barra: pedido pelo WhatsApp ao gerente, como nos Materiais. */
+function acaoPedir(e, pedido, rotulo){
+  const quem = (typeof usuario !== "undefined" && usuario && usuario.nome) ? `Sou ${usuario.nome}. ` : "";
+  const url = waLink(gerenteAtual, `${quem}Pode me enviar ${pedido} ${e.id==="lojas" ? "das" : "do"} ${e.nome}?`);
+  return url ? `<a class="btn btn-sec" href="${url}" target="_blank" rel="noopener">${esc(rotulo)}</a>`
+             : `<button class="btn btn-sec" type="button" data-sheet>${esc(rotulo)}</button>`;
+}
 function acaoBook(e){
   const i = e.mats.findIndex(([r]) => /book/i.test(r));
-  if (i >= 0){ const [r,u] = e.mats[i]; return u ? `<a class="btn btn-sec" href="${esc(u)}" target="_blank" rel="noopener">Book</a>` : botaoMaterial(e, "Book", "", i).replace(/>Book<small>[^<]*<\/small>/, ">Book<"); }
-  return botaoMaterial(e, "Book", "", 0).replace(/>Book<small>[^<]*<\/small>/, ">Book<");
+  if (i >= 0 && e.mats[i][1]) return `<a class="btn btn-sec" href="${esc(e.mats[i][1])}" target="_blank" rel="noopener">Book</a>`;
+  return acaoPedir(e, "o book", "Pedir book");
 }
 function barraAcao(e){
   const temTabela = !!aPartirDe(e);
   return `<nav class="barra-acao" aria-label="Ações da ficha">
-    ${temTabela ? `<button class="btn btn-sec" type="button" id="acao-tabela">Tabela</button>` : `<button class="btn btn-sec" type="button" aria-disabled="true" title="Tabela ainda não disponível">Tabela</button>`}
+    ${temTabela ? `<button class="btn btn-sec" type="button" id="acao-tabela">Tabela</button>` : acaoPedir(e, "a tabela de vendas", "Pedir tabela")}
     ${acaoBook(e)}
     <button class="btn btn-pri" type="button" id="acao-enviar">Enviar ao cliente</button>
     ${botaoContato(`Quero falar sobre o ${e.nome}.`, "btn btn-sec", "Gerente")}
