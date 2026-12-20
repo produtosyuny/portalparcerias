@@ -136,6 +136,9 @@ main{max-width:1180px;margin:0 auto;padding:0 20px 120px}
 .s-obra{color:var(--obra);background:var(--obra-bg)}
 .s-breve{color:var(--breve);background:var(--breve-bg)}
 .s-lojas{color:var(--petroleo);background:#e6f4f3}
+.vistos{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.vistos .rot{font-size:13px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--tinta-suave)}
+.visto{border:1px solid var(--linha);background:var(--papel);color:var(--petroleo);padding:9px 14px;border-radius:999px;font-weight:600;font-size:15px;min-height:44px;display:inline-flex;align-items:center;text-decoration:none}
 .vazio{grid-column:1/-1;background:var(--papel);border:1px dashed var(--linha);border-radius:14px;padding:28px;text-align:center;color:var(--tinta-suave)}
 
 /* Seções */
@@ -265,6 +268,8 @@ body.travado .topo nav a, body.travado #modo{display:none}
 .campo input.erro{border-color:var(--camp);background:#fff8f6}
 .campo .dica{font-size:13px;color:var(--tinta-suave)}
 .campo .msg-erro{font-size:13px;color:var(--camp);font-weight:600;min-height:0}
+.campo .dica.ok{color:var(--ok);font-weight:600}
+.campo .dica.erro{color:var(--camp);font-weight:600}
 .duas{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 .opcoes{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 .opcao{display:flex;gap:10px;align-items:center;border:1px solid var(--linha);border-radius:10px;padding:12px;cursor:pointer;font-size:15px;background:#fff}
@@ -607,8 +612,8 @@ body.modo-cliente .ficha .aviso-cliente{display:block}
           <div class="opcoes ger-opcoes" id="c-gerentes" role="radiogroup" aria-label="Seu gerente Yuny"></div>
         </div>
         <div class="duas">
-          <div class="campo"><label for="c-senha">Crie uma senha</label><input type="password" id="c-senha" autocomplete="new-password"><span class="dica">Mínimo de 6 caracteres</span><span class="msg-erro" id="e-senha"></span></div>
-          <div class="campo"><label for="c-senha2">Repita a senha</label><input type="password" id="c-senha2" autocomplete="new-password"><span class="msg-erro" id="e-senha2"></span></div>
+          <div class="campo"><label for="c-senha">Crie uma senha</label><input type="password" id="c-senha" autocomplete="new-password"><span class="dica" id="dica-senha" aria-live="polite">Mínimo de 6 caracteres</span><span class="msg-erro" id="e-senha"></span></div>
+          <div class="campo"><label for="c-senha2">Repita a senha</label><input type="password" id="c-senha2" autocomplete="new-password"><span class="dica" id="dica-senha2" aria-live="polite"></span><span class="msg-erro" id="e-senha2"></span></div>
         </div>
         <label class="aceite"><input type="checkbox" id="c-aceite"> <span>Li e aceito os <button type="button" class="linkzinho" id="ver-termos">termos de uso e de tratamento de dados</button> do Portal de Parcerias Yuny.</span></label>
         <span class="msg-erro" id="e-aceite"></span>
@@ -644,6 +649,7 @@ body.modo-cliente .ficha .aviso-cliente{display:block}
       <button type="button" class="btn-filtros" id="btn-filtros" aria-expanded="false" aria-controls="filtros">Filtros<span class="n" id="filtros-n" hidden>0</span></button>
     </div>
     <div class="filtros" id="filtros"></div>
+    <div class="vistos" id="vistos" hidden></div>
     <div class="grade" id="grade"></div>
   </section>
 
@@ -1284,7 +1290,26 @@ function resumo(e){
   const fx = tabDe(e)?.fx; if (fx?.destaque) return fx.destaque.replace(/\s*\|\s*/g, " · ");
   return e.tipos.map(t => t.a || t.d).join(" · ");
 }
+/* Últimos vistos: só neste aparelho, try/catch via store. */
+function lerVistos(){
+  try { const v = JSON.parse(store.get("yuny-vistos") || "[]"); return Array.isArray(v) ? v.filter(id => EMPS.some(e=>e.id===id)).slice(0,3) : []; }
+  catch { return []; }
+}
+function registrarVisto(id){
+  try { store.set("yuny-vistos", JSON.stringify([id, ...lerVistos().filter(x=>x!==id)].slice(0,3))); } catch {}
+  renderVistos();
+}
+function renderVistos(){
+  const box = $("#vistos"); if (!box) return;
+  const ids = lerVistos();
+  box.hidden = !ids.length;
+  box.innerHTML = ids.length ? `<span class="rot">Vistos por último</span>` + ids.map(id => {
+    const e = EMPS.find(x=>x.id===id);
+    return `<a class="visto" href="#e-${e.id}">${esc(e.nome)}</a>`;
+  }).join("") : "";
+}
 function render(){
+  renderVistos();
   const lista = EMPS.filter(passa);
   const semLojas = lista.filter(e=>e.id!=="lojas").length, totalSemLojas = EMPS.filter(e=>e.id!=="lojas").length;
   $("#contagem").textContent = `${semLojas} de ${totalSemLojas} empreendimentos` + (lista.some(e=>e.id==="lojas") ? " + Lojas" : "");
@@ -1342,6 +1367,7 @@ function barraAcao(e){
 let ultimoFoco = null;
 function abrirFicha(id){
   const e = EMPS.find(x => x.id === id); if (!e) return;
+  registrarVisto(e.id);
   const [rot, cls] = ESTAGIO[e.estagio];
   const mapa = "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(e.end + ", " + e.bairro + ", São Paulo");
   const g = gerenteAtual;
@@ -1380,6 +1406,7 @@ function abrirFicha(id){
         <a class="btn btn-sec" href="${mapa}" target="_blank" rel="noopener">Ver no mapa</a>
         <a class="btn btn-sec" href="https://yunyfichacadastral.netlify.app/" target="_blank" rel="noopener">Ficha cadastral do cliente</a>
         <button class="btn btn-pri full" type="button" id="copiar">Copiar resumo para enviar ao cliente</button>
+        <a class="btn btn-sec full" id="abrir-whats" href="https://wa.me/?text=${encodeURIComponent(textoCliente(e))}" target="_blank" rel="noopener">Abrir no WhatsApp</a>
       </div>
       <div class="copiado" id="copiado" aria-live="polite"></div>
       <textarea class="texto-cliente" id="texto-cliente" readonly aria-label="Resumo para o cliente">${esc(textoCliente(e))}</textarea>
@@ -1570,6 +1597,19 @@ function montarAcesso(){
     if (u.senha !== await hash(senha)) return retorno("#r-entrar","Senha incorreta. Tente de novo ou toque em \"Esqueci minha senha\".","erro");
     entrarComo(u);
   });
+
+  const senhaViva = () => {
+    const s1 = $("#c-senha").value.trim(), s2 = $("#c-senha2").value.trim();
+    const d1 = $("#dica-senha"), d2 = $("#dica-senha2");
+    if (!s1){ d1.textContent = "Mínimo de 6 caracteres"; d1.className = "dica"; }
+    else if (s1.length < 6){ d1.textContent = `Faltam ${6 - s1.length} caractere${6 - s1.length > 1 ? "s" : ""} (mínimo de 6)`; d1.className = "dica erro"; }
+    else { d1.textContent = "Senha com tamanho ok"; d1.className = "dica ok"; }
+    if (!s2){ d2.textContent = ""; d2.className = "dica"; }
+    else if (s2 === s1){ d2.textContent = "As senhas conferem"; d2.className = "dica ok"; }
+    else { d2.textContent = "As senhas ainda não são iguais"; d2.className = "dica erro"; }
+  };
+  $("#c-senha").addEventListener("input", senhaViva);
+  $("#c-senha2").addEventListener("input", senhaViva);
 
   $("#form-cad").addEventListener("submit", async ev => {
     ev.preventDefault();
