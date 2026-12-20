@@ -527,6 +527,7 @@ body.modo-cliente .ficha .aviso-cliente{display:block}
   .tab-card dl{display:grid;grid-template-columns:1fr auto;gap:7px 14px;margin:0;font-size:15px;font-variant-numeric:tabular-nums}
   .tab-card dt{color:var(--tinta-suave)}
   .tab-card dd{margin:0;text-align:right;font-weight:600;white-space:nowrap}
+  .tab-card-com{margin-top:10px;padding-top:10px;border-top:1px solid var(--linha);font-size:15px;font-weight:600}
 }
 </style>
 </head>
@@ -728,21 +729,21 @@ const EMPS = [
    mats:[["Book do cliente","https://drive.google.com/file/d/1qfLmJb-4IpUrVIjpJ-Rf6lPIhiABItEA/view"],["Plantas","https://drive.google.com/drive/folders/10NQs_r7kFq1nU4rbLKWp1pFB8zh4_w0O"],["Treinamento","https://drive.google.com/file/d/1O3OR4taiapT0ZIZblO0yN4BfsJPsvnB0/view"],["Imagens","https://drive.google.com/drive/folders/1FGdKGidR0SFAS5CteaXFdtLGGxJKlfS7"],["Vídeos","https://drive.google.com/drive/folders/1hWs_ia5PoqikI7PnUuNQwhJedb64tXUv"],["Decorado (fotos)","https://drive.google.com/drive/folders/1TQVT524gS1VH_NZEubphmLMzq94xiEMd"],["Pasta completa","https://drive.google.com/drive/folders/1YU0OFGbNh5kjokR_02X2zxzlYZPkabAU"]],
    pagina:"quaddra-lorena-jardins"},
   {id:"155-jeronimo", tour:"https://155jeronimo.touchapp.com.br/catalogo.html", nome:"155 Jerônimo", bairro:"Itaim Bibi", end:"Rua Jerônimo da Veiga, 155", estagio:"pronto",
-   gancho:"Pé-direito duplo no Itaim", perfis:["alto","pronto"], img:"155-jeronimo", campanha:"12% OFF",
+   gancho:"Pé-direito duplo no Itaim", perfis:["alto","pronto"], img:"155-jeronimo",
    tipos:[{d:"Apartamentos",a:"73, 87 e 90 m²",t:"2d"},{d:"Apartamentos pé-direito duplo · 2 ou 3 suítes",a:"134 e 137 m²",t:"3d"},{d:"Coberturas duplex",a:"209, 276 e 340 m²",t:"garden"}],
    destaques:["Piscina coberta aquecida com raia de 25 m","58 unidades em 22 pavimentos"],
    com:{pj:"4%",pf:"3%"}, lojas:"2 lojas · 350,41 e 485,32 m²",
    mats:[["Book","https://drive.google.com/drive/folders/1k2snJfgzuRTRtnjWq6ywoTATSJkQ1YUF"],["Vídeo","https://drive.google.com/file/d/1V077T_nGk-iwEYDkCMdlBlXNzs-cunNa/view"],["Treinamento","https://drive.google.com/file/d/1qXKLkoJZ2UHNN9hMLaQP0sF0dF8UGxhV/view"],["Plantas","https://drive.google.com/drive/folders/1_nrHL1iIsPigp2riQREVb3Wp_H-zsbj3"],["Imagens","https://drive.google.com/drive/folders/10PstCdoMfiat6LnEnuH9xw9SeKyfa1I5"],["Pasta completa","https://drive.google.com/drive/folders/1Ar3VcfTmuVgAtipUQO-RYaEfmKeNHQqI"]],
    pagina:"155-jeronimo-itaim-bibi"},
   {id:"177-jeronimo", tour:"https://177jeronimo.touchapp.com.br/catalogo.html", nome:"177 Jerônimo", bairro:"Itaim Bibi", end:"Rua Jerônimo da Veiga, 177", estagio:"obra",
-   gancho:"Novo ícone do Itaim, no futuro boulevard gastronômico", perfis:["alto","invest"], img:"177-jeronimo", campanha:"Alta comissão",
+   gancho:"Novo ícone do Itaim, no futuro boulevard gastronômico", perfis:["alto","invest"], img:"177-jeronimo",
    tipos:[{d:"Boutique apartments",a:"a partir de 64 m²",t:"1d"},{d:"Apartamentos · 1 a 3 suítes",a:"64 a 182 m²",t:"3d"},{d:"Unidades especiais (garden, duplex, penthouse)",a:"até 182 m²",t:"garden"}],
    destaques:["Rua que vai receber boulevard gastronômico"],
    com:{pj:"4%",pf:"3%"}, lojas:"2 lojas · 54,30 e 330,93 m²",
    mats:[["Plantas","https://drive.google.com/drive/folders/11YAJGB-OWJLFEXervtywM6HDtp4p9xfO"],["Imagens","https://drive.google.com/drive/folders/1r3DNIQ9iBK8Nsjjv-KA3KTEkNoSO7hHj"],["Vídeos","https://drive.google.com/drive/folders/1wBOPrvHnv85lnsqDFgkvUG861JFdvW4S"],["Pasta completa","https://drive.google.com/drive/folders/1zz7eDUPejUEJsbgdB1_irrXMPCrpiUIL"]],
    pagina:"177-jeronimo-itaim-bibi"},
   {id:"esquina-jardyn", tour:"https://esquinajardyn.touchapp.com.br/catalogo.html", nome:"Esquina Jardyn", bairro:"Jardins", end:"Alameda Franca, 1.166", estagio:"pronto",
-   gancho:"3 quadras da Oscar Freire, esquina com a Augusta", perfis:["pronto"], img:"esquina-jardyn", campanha:"Até 15% OFF",
+   gancho:"3 quadras da Oscar Freire, esquina com a Augusta", perfis:["pronto"], img:"esquina-jardyn",
    tipos:[{d:"2 dorms. · 1 vaga",a:"70 m²",t:"2d"},{d:"3 dorms.",a:"91 m²",t:"3d"},{d:"3 dorms. · 2 vagas",a:"132 m²",t:"3d"}],
    destaques:["2 rooftops de lazer","Academia Technogym"],
    com:{pj:"4%",pf:"3%"}, lojas:"1 loja · 570,97 m²",
@@ -775,14 +776,14 @@ const EMPS = [
    destaques:["2 torres: Edifício Orquídea e Edifício Bromélia","Valores do VIMOB; fluxo de pagamento sob consulta","Unidades HIS 2 exigem comprovação de enquadramento do comprador"],
    com:null, mats:[], pagina:null},
   {id:"lojas", nome:"Lojas Yuny", bairro:"Várias regiões", end:"14 operações em 8 empreendimentos", estagio:"lojas",
-   gancho:"Fachadas ativas para comércio e alimentação", perfis:["invest","lojas"], img:null, arte:"14 operações", arteSub:"em 8 empreendimentos", campanha:"Até 8% + bônus",
+   gancho:"Fachadas ativas para comércio e alimentação", perfis:["invest","lojas"], img:null, arte:"14 operações", arteSub:"em 8 empreendimentos",
    tipos:[], lojasLista:[
      ["Quaddra Lorena · Jardins","2 lojas","352,63 e 1.096,96 m²"],["155 Jerônimo · Itaim","2 lojas","350,41 e 485,32 m²"],["177 Jerônimo · Itaim","2 lojas","54,30 e 330,93 m²"],
      ["Camino · Alto da Boa Vista","2 lojas","95,28 e 950,40 m²"],["Uapé · Av. Angélica","1 loja","503,76 m²"],
      ["Organy · Vila Clementino","1 loja","386,87 m²"],["Apê Vila Ema · Vila Tolstoi","2 lojas","75,27 e 95,75 m²"],["Uwin Brooklin · Av. Santo Amaro","2 lojas","101,49 a 114,85 m²"]],
    com:{pj:"até 8% + bônus",pf:"até 8% + bônus"}, mats:[], pagina:"lojas-yuny"},
   {id:"1125-joaquim", tour:"https://joaquim1125.touchapp.com.br/catalogo.html", nome:"1125 Joaquim", bairro:"Itaim Bibi", end:"Rua Joaquim Floriano, 1.125", estagio:"pronto",
-   gancho:"Ao lado da Faria Lima", perfis:["alto","pronto"], img:"1125-joaquim", campanha:"Última unidade",
+   gancho:"Ao lado da Faria Lima", perfis:["alto","pronto"], img:"1125-joaquim",
    tipos:[{d:"3 suítes · 2 vagas",a:"147 m²",t:"3d"}],
    destaques:["Ponto de recarga para carro elétrico em cada unidade","Health & Wellness"],
    com:{pj:"4%",pf:"3%"},
@@ -835,7 +836,7 @@ function aplicarMateriais(linhas){
 const SEMENTE = {"natury":["Natury","Jardim Botânico","Rua Professor Artur Primavesi, 134","Lançamento","","Linha APÊ 55 no Jardim Botânico, com unidades HIS 2 e R2V","HIS 2 de 28 a 36 m² · R2V de 31 a 57 m²","","",""], "camino":["Camino Alto da Boa Vista","Alto da Boa Vista","Rua Marechal Deodoro, 389","Pronto","Pronto","","Studios","","",""], "quaddra-jesuino": ["Quaddra Jesuíno", "Itaim Bibi", "Rua Jesuíno Arruda, 520", "Pré-lançamento", "06/2030", "Torre única, 1 apartamento por andar", "Aptos 326 e 387 m² · gardens 349 e 478 m² · coberturas duplex 552 e 609 m²", "4%", "3%", ""], "quaddra-lorena": ["Quaddra Lorena", "Jardins", "Alameda Lorena, 70", "Em obras", "08/2028", "Maior terreno dos Jardins (5.414 m²)", "Aptos 300 e 387 m² · gardens 467 e 585 m² · coberturas 546 e 713 m²", "4%", "3%", ""], "155-jeronimo": ["155 Jerônimo", "Itaim Bibi", "Rua Jerônimo da Veiga, 155", "Pronto", "Pronto", "Pé-direito duplo no Itaim", "Aptos 73, 87 e 90 m² · 134 e 137 m² pé-direito duplo · coberturas 209, 276 e 340 m²", "4%", "3%", "12% OFF"], "esquina-jardyn": ["Esquina Jardyn", "Jardins", "Alameda Franca, 1.166", "Pronto", "Pronto", "3 quadras da Oscar Freire", "70, 91 e 132 m² (2 e 3 dorms.)", "4%", "3%", "Até 15% OFF"], "1125-joaquim": ["1125 Joaquim", "Itaim Bibi", "Rua Joaquim Floriano, 1.125", "Pronto", "Pronto", "Ao lado da Faria Lima", "147 m² · 3 suítes · 2 vagas", "4%", "3%", "Última unidade"], "uape": ["UAPÉ por Yuny", "Higienópolis", "Rua Pará, 210", "Em obras", "2026", "No tradicional Higienópolis", "Boutique studios 25 a 51 m² · 3 suítes 167 a 207 m²", "4%", "3%", ""], "177-jeronimo": ["177 Jerônimo", "Itaim Bibi", "Rua Jerônimo da Veiga, 177", "Em obras", "", "Novo ícone do Itaim, futuro boulevard gastronômico", "64 a 182 m² · 1 a 3 suítes · boutique apartments", "4%", "3%", "Alta comissão"], "zip-brooklin": ["ZIP Brooklin", "Brooklin", "Av. Dr. Chucri Zaidan, 111", "Pronto", "Pronto", "Studio para investimento", "Studio 24 m²", "4%", "3%", ""], "lojas": ["Lojas Yuny", "Várias", "18 operações em 9 empreendimentos", "Lojas", "", "Fachadas ativas para comércio e alimentação", "ver aba Lojas", "até 8% + bônus", "até 8% + bônus", ""]};
 const EMPS_BASE = EMPS.map(e => ({...e}));
 // Cópia da planilha no dia da publicação: usada se não der para ler a planilha (ex.: prévia no claude.ai).
-const PLANILHA_INICIAL = [["id", "Nome", "No portal?", "Bairro", "Endereço", "Estágio", "Entrega", "Gancho de venda", "Plantas (resumo)", "Comissão PJ", "Comissão PF", "Campanha ativa", "Pasta no drive"], ["quaddra-jesuino", "Quaddra Jesuíno", "SIM", "Itaim Bibi", "Rua Jesuíno Arruda, 520", "Pré-lançamento", "06/2030", "Torre única, 1 apartamento por andar", "Aptos 326 e 387 m² · gardens 349 e 478 m² · coberturas duplex 552 e 609 m²", "4%", "3%", "", "https://drive.google.com/drive/folders/1Jn-Azjzd1xiOOwFRFc9LV822mZFaUD3G"], ["quaddra-lorena", "Quaddra Lorena", "SIM", "Jardins", "Alameda Lorena, 70", "Em obras", "08/2028", "Maior terreno dos Jardins (5.414 m²)", "Aptos 300 e 387 m² · gardens 467 e 585 m² · coberturas 546 e 713 m²", "4%", "3%", "", "https://drive.google.com/drive/folders/1YU0OFGbNh5kjokR_02X2zxzlYZPkabAU"], ["155-jeronimo", "155 Jerônimo", "SIM", "Itaim Bibi", "Rua Jerônimo da Veiga, 155", "Pronto", "Pronto", "Eixo Faria Lima", "134 e 137 m² · coberturas 209 e 276 m²", "4%", "3%", "12% OFF", "https://drive.google.com/drive/folders/1Ar3VcfTmuVgAtipUQO-RYaEfmKeNHQqI"], ["177-jeronimo", "177 Jerônimo", "SIM", "Itaim Bibi", "Rua Jerônimo da Veiga, 177", "Em obras", "", "Novo ícone do Itaim, futuro boulevard gastronômico", "64 a 182 m² · 1 a 3 suítes", "4%", "3%", "Alta comissão", "https://drive.google.com/drive/folders/1zz7eDUPejUEJsbgdB1_irrXMPCrpiUIL"], ["esquina-jardyn", "Esquina Jardyn", "SIM", "Jardins", "Alameda Franca, 1.166", "Pronto", "Pronto", "3 quadras da Oscar Freire", "70, 91 e 132 m² (2 e 3 dorms.)", "4%", "3%", "Até 15% OFF", "https://drive.google.com/drive/folders/1o63CrCXKMAF1iKAOD6ZyzL79vJfEJjpC"], ["zip-brooklin", "ZIP Brooklin", "SIM", "Brooklin", "Av. Dr. Chucri Zaidan, 111", "Pronto", "Pronto", "Studio para investimento", "Studio 24 a 30m²", "4%", "3%", "", "https://drive.google.com/drive/folders/1Rmii_wDSPVqcsbOCCd64Gr9b-uuaEXP8"], ["uape", "UAPÉ por Yuny", "SIM", "Higienópolis", "Rua Pará, 210", "Pronto", "2026", "No tradicional Higienópolis", "Studios 25m² · 3 suítes 167 a 207 m²", "4%", "3%", "", "https://drive.google.com/drive/folders/1Gd_o7wsTmF5DFH80SVPQkGAngx8w9CLh"], ["camino", "Camino Alto da Boa Vista", "SIM", "Alto da Boa Vista", "Rua Marechal Deodoro, 389", "Pronto", "Pronto", "", "Studios 30 a 45 m² (serviços de moradia)", "", "", "", "https://drive.google.com/drive/folders/1t0wbDbukEr_jbR4vCWLUTZ0ZA9KNtikv"], ["ape-jardim-sul", "Apê Jardim Sul", "SIM", "Vila Andrade", "Rua José da Silva Ribeiro", "Pronto", "Pronto", "Studio pronto perto do Shopping Jardim Sul", "Studios 25,85 m²", "", "", "", "https://drive.google.com/drive/folders/1xmSwClhbZlYGHGHWPkAt5wRQ3ULNimp-"], ["natury", "Natury", "SIM", "Jardim Botânico", "Rua Professor Artur Primavesi, 134", "Lançamento", "", "Linha APÊ 55 no Jardim Botânico, com unidades HIS 2 e R2V", "HIS 2 de 28 a 36 m² · R2V de 31 a 57 m²", "", "", "", "https://drive.google.com/drive/folders/1RnIjmgqJqY0eXM69yuZgtwvBmVoQhgfw"], ["ape-vila-ema", "Apê Vila Ema", "NÃO (só lojas: aparece no card Lojas)", "Vila Ema", "Rua Tolstoi de Carvalho, 290", "Pronto", "Pronto", "Unidades comerciais no térreo", "Comerciais 75,27 e 95,75 m²", "", "", "", "https://drive.google.com/drive/folders/1t0CeHLwtwQqh3OX3w_Wp-EaK1Gy0l6u0"], ["lojas", "Lojas Yuny", "SIM", "Várias", "14 operações em 8 empreendimentos", "Lojas", "", "Fachadas ativas para comércio e alimentação", "ver aba Lojas", "até 8% + bônus", "até 8% + bônus", "", "https://drive.google.com/drive/folders/1F78lsCdKogeXdpOHBkzOa1Ti2LNq5wAU"], ["1125-joaquim", "1125 Joaquim", "NAO", "Itaim Bibi", "Rua Joaquim Floriano, 1.125", "Pronto", "Pronto", "Ao lado da Faria Lima", "147 m² · 3 suítes · 2 vagas", "4%", "3%", "Última unidade", ""], ["organy", "Organy Vila Clementino", "NÃO (residencial 100% vendido)", "Vila Clementino", "Rua Luís Góis, 2.073", "Pronto", "Pronto", "", "", "", "", "", ""]];
+const PLANILHA_INICIAL = [["id", "Nome", "No portal?", "Bairro", "Endereço", "Estágio", "Entrega", "Gancho de venda", "Plantas (resumo)", "Comissão PJ", "Comissão PF", "Campanha ativa", "Pasta no drive"], ["quaddra-jesuino", "Quaddra Jesuíno", "SIM", "Itaim Bibi", "Rua Jesuíno Arruda, 520", "Pré-lançamento", "06/2030", "Torre única, 1 apartamento por andar", "Aptos 326 e 387 m² · gardens 349 e 478 m² · coberturas duplex 552 e 609 m²", "4%", "3%", "", "https://drive.google.com/drive/folders/1Jn-Azjzd1xiOOwFRFc9LV822mZFaUD3G"], ["quaddra-lorena", "Quaddra Lorena", "SIM", "Jardins", "Alameda Lorena, 70", "Em obras", "08/2028", "Maior terreno dos Jardins (5.414 m²)", "Aptos 300 e 387 m² · gardens 467 e 585 m² · coberturas 546 e 713 m²", "4%", "3%", "", "https://drive.google.com/drive/folders/1YU0OFGbNh5kjokR_02X2zxzlYZPkabAU"], ["155-jeronimo", "155 Jerônimo", "SIM", "Itaim Bibi", "Rua Jerônimo da Veiga, 155", "Pronto", "Pronto", "Eixo Faria Lima", "134 e 137 m² · coberturas 209 e 276 m²", "4%", "3%", "", "https://drive.google.com/drive/folders/1Ar3VcfTmuVgAtipUQO-RYaEfmKeNHQqI"], ["177-jeronimo", "177 Jerônimo", "SIM", "Itaim Bibi", "Rua Jerônimo da Veiga, 177", "Em obras", "", "Novo ícone do Itaim, futuro boulevard gastronômico", "64 a 182 m² · 1 a 3 suítes", "4%", "3%", "", "https://drive.google.com/drive/folders/1zz7eDUPejUEJsbgdB1_irrXMPCrpiUIL"], ["esquina-jardyn", "Esquina Jardyn", "SIM", "Jardins", "Alameda Franca, 1.166", "Pronto", "Pronto", "3 quadras da Oscar Freire", "70, 91 e 132 m² (2 e 3 dorms.)", "4%", "3%", "", "https://drive.google.com/drive/folders/1o63CrCXKMAF1iKAOD6ZyzL79vJfEJjpC"], ["zip-brooklin", "ZIP Brooklin", "SIM", "Brooklin", "Av. Dr. Chucri Zaidan, 111", "Pronto", "Pronto", "Studio para investimento", "Studio 24 a 30m²", "4%", "3%", "", "https://drive.google.com/drive/folders/1Rmii_wDSPVqcsbOCCd64Gr9b-uuaEXP8"], ["uape", "UAPÉ por Yuny", "SIM", "Higienópolis", "Rua Pará, 210", "Pronto", "2026", "No tradicional Higienópolis", "Studios 25m² · 3 suítes 167 a 207 m²", "4%", "3%", "", "https://drive.google.com/drive/folders/1Gd_o7wsTmF5DFH80SVPQkGAngx8w9CLh"], ["camino", "Camino Alto da Boa Vista", "SIM", "Alto da Boa Vista", "Rua Marechal Deodoro, 389", "Pronto", "Pronto", "", "Studios 30 a 45 m² (serviços de moradia)", "", "", "", "https://drive.google.com/drive/folders/1t0wbDbukEr_jbR4vCWLUTZ0ZA9KNtikv"], ["ape-jardim-sul", "Apê Jardim Sul", "SIM", "Vila Andrade", "Rua José da Silva Ribeiro", "Pronto", "Pronto", "Studio pronto perto do Shopping Jardim Sul", "Studios 25,85 m²", "", "", "", "https://drive.google.com/drive/folders/1xmSwClhbZlYGHGHWPkAt5wRQ3ULNimp-"], ["natury", "Natury", "SIM", "Jardim Botânico", "Rua Professor Artur Primavesi, 134", "Lançamento", "", "Linha APÊ 55 no Jardim Botânico, com unidades HIS 2 e R2V", "HIS 2 de 28 a 36 m² · R2V de 31 a 57 m²", "", "", "", "https://drive.google.com/drive/folders/1RnIjmgqJqY0eXM69yuZgtwvBmVoQhgfw"], ["ape-vila-ema", "Apê Vila Ema", "NÃO (só lojas: aparece no card Lojas)", "Vila Ema", "Rua Tolstoi de Carvalho, 290", "Pronto", "Pronto", "Unidades comerciais no térreo", "Comerciais 75,27 e 95,75 m²", "", "", "", "https://drive.google.com/drive/folders/1t0CeHLwtwQqh3OX3w_Wp-EaK1Gy0l6u0"], ["lojas", "Lojas Yuny", "SIM", "Várias", "14 operações em 8 empreendimentos", "Lojas", "", "Fachadas ativas para comércio e alimentação", "ver aba Lojas", "até 8% + bônus", "até 8% + bônus", "", "https://drive.google.com/drive/folders/1F78lsCdKogeXdpOHBkzOa1Ti2LNq5wAU"], ["1125-joaquim", "1125 Joaquim", "NAO", "Itaim Bibi", "Rua Joaquim Floriano, 1.125", "Pronto", "Pronto", "Ao lado da Faria Lima", "147 m² · 3 suítes · 2 vagas", "4%", "3%", "", ""], ["organy", "Organy Vila Clementino", "NÃO (residencial 100% vendido)", "Vila Clementino", "Rua Luís Góis, 2.073", "Pronto", "Pronto", "", "", "", "", "", ""]];
 const PREVIA = /claude/i.test(location.hostname);
 function lerCSV(txt){
   const out=[]; let row=[], cel="", q=false;
@@ -870,7 +871,7 @@ function aplicarPlanilha(linhas){
   const cab = linhas[0].map(h=>semAcento(h.trim()));
   const col = nome => cab.findIndex(h => h.startsWith(nome));
   const C = {id:col("id"), nome:col("nome"), portal:col("no portal"), bairro:col("bairro"), end:col("endereco"), est:col("estagio"), ent:col("entrega"),
-             gancho:col("gancho"), plantas:col("plantas"), pj:col("comissao pj"), pf:col("comissao pf"), camp:col("campanha"), pasta:col("pasta")};
+             gancho:col("gancho"), plantas:col("plantas"), pj:col("comissao pj"), pf:col("comissao pf"), camp:col("campanha"), campValida:col("campanha valida"), pasta:col("pasta")};
   if (C.id<0 || C.portal<0) return false;
   const nova = [];
   linhas.slice(1).forEach(l => {
@@ -889,6 +890,7 @@ function aplicarPlanilha(linhas){
     e.entrega = (e.estagio==="pronto" || /pronto/i.test(v("ent"))) ? "" : v("ent");
     e.com = (v("pj")||v("pf")) ? {pj:v("pj")||v("pf"), pf:v("pf")||v("pj")} : null;
     e.campanha = v("camp");
+    e.campanhaValidaAte = v("campValida");
     if (e.perfis){ const p = e.perfis.filter(x=>x!=="pronto"); if (e.estagio==="pronto" && e.estagio!=="lojas") p.push("pronto"); e.perfis = p; }
     // Texto mais completo do site, até você mudar na planilha:
     if (mudou("gancho",5)) e.gancho = v("gancho");
@@ -962,6 +964,36 @@ function compactarTab(d){
 const ehLoja = cat => /LOJA|^COMERCIAL/i.test(cat||"");
 const brl = v => "R$ " + Number(v).toLocaleString("pt-BR",{minimumFractionDigits:2, maximumFractionDigits:2});
 const brl0 = v => "R$ " + Math.round(v).toLocaleString("pt-BR");
+/* Campanha com prazo: data passada some; vazia/invalida = comportamento de hoje. */
+function campanhaInfo(e){
+  if (!e.campanha) return null;
+  const m = String(e.campanhaValidaAte||"").trim().match(/^(\d{1,2})\/(\d{1,2})\/(\d{4})$/);
+  if (!m) return {prazo:""};
+  const d = new Date(+m[3], +m[2]-1, +m[1]);
+  if (d.getFullYear()!==+m[3] || d.getMonth()!==+m[2]-1 || d.getDate()!==+m[1]) return {prazo:""};
+  const hoje = new Date(); hoje.setHours(0,0,0,0);
+  const dias = Math.round((d - hoje)/86400000);
+  if (dias < 0) return null;
+  const ddmm = String(+m[1]).padStart(2,"0") + "/" + String(+m[2]).padStart(2,"0");
+  return {prazo: dias <= 7 ? `Válida até ${ddmm} · Termina em ${dias} ${dias===1?"dia":"dias"}${dias===0?" (hoje)":""}` : `Válida até ${ddmm}`};
+}
+/* Comissao em R$: so percentual simples ("4%", "3,5%"); texto complexo ou vazio nao mostra. */
+function pctSimples(txt){
+  const m = String(txt||"").trim().match(/^(\d+(?:[.,]\d+)?)\s*%$/);
+  return m ? parseFloat(m[1].replace(",",".")) : null;
+}
+function comissaoReais(e, total){
+  if (!e.com || !(total>0)) return null;
+  const pj = pctSimples(e.com.pj), pf = pctSimples(e.com.pf);
+  if (pj===null && pf===null) return null;
+  return {pjTxt:e.com.pj, pfTxt:e.com.pf, pjVal:pj===null?null:total*pj/100, pfVal:pf===null?null:total*pf/100};
+}
+function comissaoTexto(c, comPct){
+  const partes = [];
+  if (c.pjVal!==null) partes.push(`PJ${comPct?" "+esc(c.pjTxt)+":" : ""} ${brl0(c.pjVal)}`);
+  if (c.pfVal!==null) partes.push(`PF${comPct?" "+esc(c.pfTxt)+":" : ""} ${brl0(c.pfVal)}`);
+  return partes.join(" · ");
+}
 const m2f = v => Number(v).toLocaleString("pt-BR",{maximumFractionDigits:2}) + " m²";
 const tabDe = e => TAB.p[MAPA_TAB[e.id]] || null;
 function locDe(iid, area){ const L = LOCACAO[iid]||{}; return L[String(Math.round(area*100)/100)]; }
@@ -1046,14 +1078,16 @@ function abrirTabela(e){
      dobrava os elementos e travava a abertura no Natury (647 unidades) */
   const emCartao = matchMedia("(max-width:760px)").matches;
   const geracao = ++geracaoTabela;
-  const cartao = (g,r) => `<article class="tab-card"><div class="tab-card-cab"><span class="un">Unidade<b>${esc(r[0])}</b></span><span class="tot">${esc(g.pay[g.pay.length-1] || "Total")}<b>${brl0(r[3][r[3].length-1])}</b></span></div><dl><dt>Área</dt><dd>${m2f(r[1])}</dd><dt>R$/m²</dt><dd>${brl0(r[2])}</dd>${r[3].slice(0,-1).map((v,i)=>`<dt>${esc(g.pay[i]||"")}</dt><dd>${brl0(v)}</dd>`).join("")}</dl></article>`;
+  const comDe = r => comissaoReais(e, r[3][r[3].length-1]);
+  const temCom = grupos.some(g => g.rows.some(r => comDe(r)));
+  const cartao = (g,r) => { const c = comDe(r); return `<article class="tab-card"><div class="tab-card-cab"><span class="un">Unidade<b>${esc(r[0])}</b></span><span class="tot">${esc(g.pay[g.pay.length-1] || "Total")}<b>${brl0(r[3][r[3].length-1])}</b></span></div><dl><dt>Área</dt><dd>${m2f(r[1])}</dd><dt>R$/m²</dt><dd>${brl0(r[2])}</dd>${r[3].slice(0,-1).map((v,i)=>`<dt>${esc(g.pay[i]||"")}</dt><dd>${brl0(v)}</dd>`).join("")}</dl>${c ? `<div class="tab-card-com so-corretor">Comissão ${comissaoTexto(c,true)}</div>` : ""}</article>`; };
   /* celular: primeiros 40 cartoes na hora, resto em lotes apos o primeiro desenho,
      para a tabela aparecer imediato mesmo com 647 unidades (Natury) */
   const fila = emCartao ? grupos.flatMap((g,gi) => g.rows.map(r => [gi,g,r])) : [];
   const tabela = (g,gi) => `<h4>${esc(g.tit)}</h4>` + (emCartao
     ? `<div class="tab-cards">${fila.slice(0,40).filter(([i]) => i === gi).map(([,gg,r]) => cartao(gg,r)).join("")}</div>`
-    : `<div class="rolar"><table><thead><tr><th>Unid.</th><th>Área</th><th>R$/m²</th>${g.pay.map(p=>`<th>${esc(p)}</th>`).join("")}</tr></thead>
-    <tbody>${g.rows.map(r=>`<tr><td><b>${esc(r[0])}</b></td><td>${m2f(r[1])}</td><td>${brl0(r[2])}</td>${r[3].map((v,i)=>`<td${i===r[3].length-1?' class="tot"':''}>${brl0(v)}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`);
+    : `<div class="rolar"><table><thead><tr><th>Unid.</th><th>Área</th><th>R$/m²</th>${g.pay.map(p=>`<th>${esc(p)}</th>`).join("")}${temCom?'<th class="so-corretor">Comissão PJ / PF</th>':""}</tr></thead>
+    <tbody>${g.rows.map(r=>{ const c = comDe(r); return `<tr><td><b>${esc(r[0])}</b></td><td>${m2f(r[1])}</td><td>${brl0(r[2])}</td>${r[3].map((v,i)=>`<td${i===r[3].length-1?' class="tot"':''}>${brl0(v)}</td>`).join("")}${temCom?`<td class="so-corretor">${c?comissaoTexto(c,false):""}</td>`:""}</tr>`; }).join("")}</tbody></table></div>`);
   $("#tabdet").innerHTML = `<div class="topo"><div><small>Tabela de ${esc(TAB.mes||"")} · só unidades livres · disponibilidade de ${esc(TAB.status||"")}</small><h3>${esc(e.nome)}</h3></div>
     <button class="btn btn-sec btn-mini" type="button" id="fechar-tab">Fechar</button></div>
     ${grupos.map(tabela).join("")}
@@ -1234,7 +1268,7 @@ function foto(e, extra=""){
     : e.novo ? `${arte}<img class="sobre" src="img/${e.id}.jpg" alt="Perspectiva do ${esc(e.nome)}" onerror="fotoFalhou(this)">` : arte}
     ${logoEmp(e)}${APE55.has(e.id) ? `<span class="apetag">Linha APÊ 55</span>` : ""}
     <span class="bairro-tag">${esc(e.bairro)}</span>
-    ${e.campanha ? `<span class="camp so-corretor">${esc(e.campanha)}</span>` : ""}${extra}</div>`;
+    ${campanhaInfo(e) ? `<span class="camp so-corretor">${esc(e.campanha)}</span>` : ""}${extra}</div>`;
 }
 function resumo(e){
   if (e.lojasLista){ const l = lojasDisponiveis(); return l.length ? `${l.length} lojas à venda · venda e renda` : `${e.lojasLista.length} empreendimentos com lojas`; }
@@ -1319,9 +1353,9 @@ function abrirFicha(id){
       </div>
       ${blocoValores(e)}
       ${e.lojasLista ? (blocoLojas() || `<div class="bloco"><h3>Operações disponíveis</h3><ul class="tipos">${e.lojasLista.map(l=>`<li><span>${esc(l[0])}<br><small style="color:var(--tinta-suave)">${esc(l[1])}</small></span><span class="a">${esc(l[2])}</span></li>`).join("")}</ul></div>`) : ""}
-      ${e.campanha ? `<div class="bloco camp-bloco so-corretor"><h3>Campanha ativa</h3><p><b>${esc(e.campanha)}</b>. Condições na tabela vigente.</p></div>` : ""}
+      ${campanhaInfo(e) ? `<div class="bloco camp-bloco so-corretor"><h3>Campanha ativa</h3><p><b>${esc(e.campanha)}</b>${campanhaInfo(e).prazo ? ` · ${esc(campanhaInfo(e).prazo)}` : ""}. Condições na tabela vigente.</p></div>` : ""}
       <div class="bloco com so-corretor"><h3>Sua comissão</h3>
-        ${e.com ? `<p><b>Corretor PJ:</b> ${esc(e.com.pj)}</p><p><b>Corretor PF:</b> ${esc(e.com.pf)}</p>${e.comNota ? `<p>${esc(e.comNota)}</p>` : ""}` : `<p>Sob consulta. Fale com seu gerente.</p>`}
+        ${e.com ? `<p><b>Corretor PJ:</b> ${esc(e.com.pj)}</p><p><b>Corretor PF:</b> ${esc(e.com.pf)}</p>${(()=>{ const a=aPartirDe(e), c=a&&comissaoReais(e,a.v); return c ? `<p><b>A partir de:</b> ${comissaoTexto(c,false)}</p>` : ""; })()}${e.comNota ? `<p>${esc(e.comNota)}</p>` : ""}` : `<p>Sob consulta. Fale com seu gerente.</p>`}
         <p class="nota" style="margin-top:6px">O resumo para o cliente não leva comissão nem campanha.</p></div>
       ${blocoProduto(e)}
       ${blocoPlantas(e)}
