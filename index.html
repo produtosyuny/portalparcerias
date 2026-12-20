@@ -471,6 +471,19 @@ main{padding-bottom:104px}
   .revendas .btn{width:100%}
   .flutuante{left:16px;right:16px;text-align:center}
 }
+
+/* Metas Parte A (Claude): busca cedo, filtros recolhidos, toque>=40, fonte>=14 em botoes/chips */
+.topo nav a,.toggle,.chip,.btn,.btn-mini,.limpar,.btn-filtros{font-size:14px;letter-spacing:.04em}
+.btn-mini{min-height:44px}
+.busca-linha{top:76px}
+.busca-wrap{min-width:0}
+.filtros .grupo{flex-wrap:wrap;overflow-x:visible}
+@media (max-width:760px){
+  .busca-linha{top:100px}
+  .filtros .grupo{flex-wrap:nowrap;overflow-x:auto}
+  .painel{margin-top:14px}
+  .numeros{margin:2px 0 8px}
+}
 </style>
 </head>
 <body>
@@ -1078,7 +1091,7 @@ function renderGerentes(){
       <span class="quem"><small>Seu gerente Yuny</small><b>${esc(g.nome)}</b></span>
       <span class="acoes-ger">${gerenteFixo() ? "" : `<button class="btn btn-sec btn-mini" type="button" data-trocar>Trocar gerente</button>`}</span>`
     : `<span class="quem"><b>Atendimento geral Yuny Parcerias</b><small>${window.__gerenteInativo ? "Seu gerente não está mais disponível. Escolha outro ou fale com o atendimento geral." : "Você ainda não tem gerente. Escolha um quando quiser: todos os contatos passam a ir direto para ele."}</small></span>
-      <span class="acoes-ger"><button class="btn btn-pri btn-mini" type="button" data-trocar>Escolher gerente</button></span>`}
+      <span class="acoes-ger"></span>`}
   </div>`;
   $("#barra-ger [data-trocar]")?.addEventListener("click", abrirSheet);
   const card = (x, noSheet) => `<div class="gerente ${gerenteAtual && x.id===gerenteAtual.id ? "atual":""}">
