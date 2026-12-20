@@ -484,6 +484,27 @@ main{padding-bottom:104px}
   .painel{margin-top:14px}
   .numeros{margin:2px 0 8px}
 }
+
+/* Ajustes Parte A (Claude): menu sem rolagem, Revendas legivel, altura presa menor */
+.revendas h2{color:#f7f4f0}
+.menu-mais{display:none}
+.menu-extra{display:contents}
+@media (min-width:761px){
+  main{padding-bottom:128px}
+  .flutuante{right:24px;bottom:24px}
+}
+@media (max-width:760px){
+  .topo{position:static}
+  .busca-linha{top:0}
+  .topo nav{position:relative;flex-wrap:wrap;overflow:visible;gap:2px}
+  .topo nav>a{flex:1 1 auto;justify-content:center;padding:8px 4px;white-space:nowrap}
+  .menu-mais{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:8px 10px;background:transparent;border:1px solid rgba(247,244,240,.45);color:#f7f4f0;font-size:14px;letter-spacing:.04em;cursor:pointer;white-space:nowrap}
+  .menu-extra{display:none;position:absolute;top:calc(100% + 6px);right:0;z-index:35;flex-direction:column;align-items:stretch;gap:4px;background:var(--tinta);border:1px solid rgba(247,244,240,.25);padding:10px;min-width:210px;box-shadow:0 12px 32px rgba(26,22,18,.35)}
+  .topo nav.aberto .menu-extra{display:flex}
+  .menu-extra .toggle,.menu-extra .sessao{justify-content:flex-start;min-height:44px}
+  .menu-extra .sessao{margin-left:0 !important;padding:0 10px}
+  body.travado .menu-mais{display:none}
+}
 </style>
 </head>
 <body>
@@ -496,7 +517,10 @@ main{padding-bottom:104px}
       <a href="#comissoes" class="so-corretor">Comissões</a>
       <a href="#gerentes">Gerentes</a>
       <a href="https://yunyfichacadastral.netlify.app/" target="_blank" rel="noopener">Ficha cadastral</a>
-      <button class="toggle" type="button" id="modo" aria-pressed="false" title="Esconde comissões e campanhas para mostrar a tela ao cliente">Modo cliente</button>
+      <button class="menu-mais" type="button" id="menu-mais" aria-expanded="false" aria-controls="menu-extra">Menu</button>
+      <span class="menu-extra" id="menu-extra">
+        <button class="toggle" type="button" id="modo" aria-pressed="false" title="Esconde comissões e campanhas para mostrar a tela ao cliente">Modo cliente</button>
+      </span>
     </nav>
   </div>
 </header>
@@ -1342,7 +1366,7 @@ function sair(){
   document.body.classList.add("travado"); window.scrollTo(0,0);
 }
 function renderSessao(){
-  const nav = document.querySelector(".topo nav");
+  const nav = document.querySelector("#menu-extra") || document.querySelector(".topo nav");
   nav.querySelector(".sessao")?.remove();
   const span = document.createElement("span"); span.className="sessao";
   span.style.cssText="display:inline-flex;align-items:center;gap:8px;color:#dff3f3;font-size:14px;margin-left:6px";
@@ -1466,6 +1490,18 @@ function montarAcesso(){
 montarFiltros(); render(); renderGerentes(); renderGestao();
 aplicarModo(store.get("yuny-modo-cliente") === "1");
 $("#modo").addEventListener("click", () => aplicarModo(!document.body.classList.contains("modo-cliente")));
+$("#menu-mais")?.addEventListener("click", (e) => {
+  const nav = document.querySelector(".topo nav");
+  const aberto = nav.classList.toggle("aberto");
+  e.currentTarget.setAttribute("aria-expanded", aberto);
+});
+document.addEventListener("click", (e) => {
+  const nav = document.querySelector(".topo nav");
+  if (nav?.classList.contains("aberto") && !nav.contains(e.target)){
+    nav.classList.remove("aberto");
+    $("#menu-mais")?.setAttribute("aria-expanded", "false");
+  }
+});
 $("#busca").addEventListener("input", ev => { estado.busca = ev.target.value.trim(); $("#busca-wrap")?.classList.toggle("tem-texto", !!ev.target.value); atualizarContagemFiltros(); render(); });
 $("#busca-limpar")?.addEventListener("click", () => { $("#busca").value=""; estado.busca=""; $("#busca-wrap")?.classList.remove("tem-texto"); atualizarContagemFiltros(); render(); $("#busca").focus(); });
 $("#btn-filtros")?.addEventListener("click", ev => { const f=$("#filtros"), aberto=f.classList.toggle("abertos"); ev.currentTarget.setAttribute("aria-expanded", aberto); });
