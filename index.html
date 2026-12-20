@@ -1041,9 +1041,13 @@ function abrirTabela(e){
     for (const [iid, rot] of LOJAS_DE){ const t = TAB.p[iid]; if (!t) continue; const todas = ["organy","uwin","apeVilaEma"].includes(iid);
       t.g.forEach(([cat, rows]) => { if (todas || ehLoja(cat)) grupos.push({tit:rot, pay:t.pay, rows}); }); }
   } else { const t = tabDe(e); if (!t) return; t.g.forEach(([cat, rows]) => grupos.push({tit:cat || e.nome, pay:t.pay, rows})); }
-  const tabela = g => `<h4>${esc(g.tit)}</h4><div class="rolar"><table><thead><tr><th>Unid.</th><th>Área</th><th>R$/m²</th>${g.pay.map(p=>`<th>${esc(p)}</th>`).join("")}</tr></thead>
-    <tbody>${g.rows.map(r=>`<tr><td><b>${esc(r[0])}</b></td><td>${m2f(r[1])}</td><td>${brl0(r[2])}</td>${r[3].map((v,i)=>`<td${i===r[3].length-1?' class="tot"':''}>${brl0(v)}</td>`).join("")}</tr>`).join("")}</tbody></table></div>
-    <div class="tab-cards">${g.rows.map(r=>`<article class="tab-card"><div class="tab-card-cab"><span class="un">Unidade<b>${esc(r[0])}</b></span><span class="tot">${esc(g.pay[g.pay.length-1] || "Total")}<b>${brl0(r[3][r[3].length-1])}</b></span></div><dl><dt>Área</dt><dd>${m2f(r[1])}</dd><dt>R$/m²</dt><dd>${brl0(r[2])}</dd>${r[3].slice(0,-1).map((v,i)=>`<dt>${esc(g.pay[i]||"")}</dt><dd>${brl0(v)}</dd>`).join("")}</dl></article>`).join("")}</div>`;
+  /* monta so a versao da tela (cartoes ate 760 px, tabela acima): montar as duas
+     dobrava os elementos e travava a abertura no Natury (647 unidades) */
+  const emCartao = matchMedia("(max-width:760px)").matches;
+  const tabela = g => `<h4>${esc(g.tit)}</h4>` + (emCartao
+    ? `<div class="tab-cards">${g.rows.map(r=>`<article class="tab-card"><div class="tab-card-cab"><span class="un">Unidade<b>${esc(r[0])}</b></span><span class="tot">${esc(g.pay[g.pay.length-1] || "Total")}<b>${brl0(r[3][r[3].length-1])}</b></span></div><dl><dt>Área</dt><dd>${m2f(r[1])}</dd><dt>R$/m²</dt><dd>${brl0(r[2])}</dd>${r[3].slice(0,-1).map((v,i)=>`<dt>${esc(g.pay[i]||"")}</dt><dd>${brl0(v)}</dd>`).join("")}</dl></article>`).join("")}</div>`
+    : `<div class="rolar"><table><thead><tr><th>Unid.</th><th>Área</th><th>R$/m²</th>${g.pay.map(p=>`<th>${esc(p)}</th>`).join("")}</tr></thead>
+    <tbody>${g.rows.map(r=>`<tr><td><b>${esc(r[0])}</b></td><td>${m2f(r[1])}</td><td>${brl0(r[2])}</td>${r[3].map((v,i)=>`<td${i===r[3].length-1?' class="tot"':''}>${brl0(v)}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`);
   $("#tabdet").innerHTML = `<div class="topo"><div><small>Tabela de ${esc(TAB.mes||"")} · só unidades livres · disponibilidade de ${esc(TAB.status||"")}</small><h3>${esc(e.nome)}</h3></div>
     <button class="btn btn-sec btn-mini" type="button" id="fechar-tab">Fechar</button></div>
     ${grupos.map(tabela).join("")}
