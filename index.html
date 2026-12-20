@@ -137,6 +137,7 @@ main{max-width:1180px;margin:0 auto;padding:0 20px 120px}
 .s-breve{color:var(--breve);background:var(--breve-bg)}
 .s-lojas{color:var(--petroleo);background:#e6f4f3}
 .vistos{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.vistos[hidden]{display:none}
 .vistos .rot{font-size:13px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--tinta-suave)}
 .visto{border:1px solid var(--linha);background:var(--papel);color:var(--petroleo);padding:9px 14px;border-radius:999px;font-weight:600;font-size:15px;min-height:44px;display:inline-flex;align-items:center;text-decoration:none}
 .vazio{grid-column:1/-1;background:var(--papel);border:1px dashed var(--linha);border-radius:14px;padding:28px;text-align:center;color:var(--tinta-suave)}
@@ -1420,13 +1421,15 @@ function abrirFicha(id){
   ligarSheet($("#ficha"));
   $("#ver-tabela")?.addEventListener("click", () => abrirTabela(e));
   $("#acao-tabela")?.addEventListener("click", () => abrirTabela(e));
-  const enviarCliente = async () => {
+  const enviarCliente = async (daBarra) => {
     const ta = $("#texto-cliente");
-    try { await navigator.clipboard.writeText(textoCliente(e)); ta.style.display="none"; $("#copiado").textContent = "Copiado. Agora é só colar no WhatsApp do cliente."; const b=$("#acao-enviar"); b.textContent="Copiado"; setTimeout(()=>{ if(b.isConnected) b.textContent="Enviar ao cliente"; },2500); }
+    try { await navigator.clipboard.writeText(textoCliente(e)); ta.style.display="none"; $("#copiado").textContent = "Copiado. Agora é só colar no WhatsApp do cliente."; const b=$("#acao-enviar"); b.textContent="Copiado"; setTimeout(()=>{ if(b.isConnected) b.textContent="Enviar ao cliente"; },2500);
+      /* Da barra, a confirmação e o Abrir no WhatsApp ficam longe: rola até eles. */
+      if (daBarra) $("#abrir-whats")?.scrollIntoView({block:"center", behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth"}); }
     catch { ta.style.display="block"; ta.scrollIntoView({block:"center"}); ta.focus(); ta.select(); $("#copiado").textContent = "Não deu para copiar automaticamente. O texto está selecionado abaixo: copie e cole no WhatsApp."; }
   };
-  $("#copiar").addEventListener("click", enviarCliente);
-  $("#acao-enviar").addEventListener("click", enviarCliente);
+  $("#copiar").addEventListener("click", () => enviarCliente(false));
+  $("#acao-enviar").addEventListener("click", () => enviarCliente(true));
 }
 function fecharFicha(limparHash){
   $("#ficha").classList.remove("aberta");
@@ -1514,7 +1517,8 @@ function entrarComo(u){
   window.scrollTo(0,0);
 }
 function sair(){
-  usuario = null; try{ localStorage.removeItem("yuny-sessao"); }catch{}
+  usuario = null; try{ localStorage.removeItem("yuny-sessao"); localStorage.removeItem("yuny-vistos"); }catch{}
+  renderVistos();
   document.body.classList.add("travado"); window.scrollTo(0,0);
 }
 function renderSessao(){
